@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجلس بطاقات الدرعية | التصويت والتحدي التاريخي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QRCode JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <!-- PeerJS for Real-time Cloud P2P Networking -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        najd: {
+                            bg: '#EEF7F1',
+                            surface: '#FFFFFF',
+                            card: '#FFFFFF',
+                            light: '#D3EBDC',
+                            emerald: '#0F7A42',
+                            gold: '#0D5C31',
+                            goldLight: '#E3F4EA',
+                            goldDark: '#094222',
+                            sand: '#0A2E1A',
+                            muted: '#3F6A50'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F7FBF8;
+            color: #0A2E1A;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(250, 204, 21, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.10) 0%, transparent 55%),
+                linear-gradient(135deg, rgba(16, 185, 129, 0.045) 25%, transparent 25%),
+                linear-gradient(225deg, rgba(212, 175, 55, 0.04) 25%, transparent 25%);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+            overflow-x: hidden;
+        }
+
+        /* Interactive Golden Ribbon Layer */
+        .golden-ribbon-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .golden-ribbon-svg {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.32));
+        }
+        @keyframes ribbonShimmer {
+            0% { stroke-dashoffset: 0; opacity: 0.78; }
+            50% { opacity: 1; }
+            100% { stroke-dashoffset: -400; opacity: 0.78; }
+        }
+        .ribbon-shimmer-stroke {
+            stroke-dasharray: 220 45;
+            animation: ribbonShimmer 9s linear infinite;
+        }
+        .golden-cursor-glow {
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, rgba(212, 175, 55, 0.08) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+        }
+
+        .font-amiri { font-family: 'Amiri', serif; }
+
+        .najdi-trim-top {
+            background: repeat-x bottom left;
+            background-size: 22px 10px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpolygon points='0,10 11,0 22,10' fill='%230F7A42'/%3E%3C/svg%3E");
+        }
+        .najdi-trim-bottom {
+            background: repeat-x top left;
+            background-size: 22px 10px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpolygon points='0,0 11,10 22,0' fill='%230F7A42'/%3E%3C/svg%3E");
+        }
+
+        .glass-panel {
+            background: linear-gradient(155deg, #FFFFFF 0%, #F2FAF5 100%);
+            border: 2px solid #A7DEC0;
+            box-shadow: 0 18px 42px -12px rgba(10, 60, 32, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .deck-card {
+            background: linear-gradient(160deg, #FFFFFF 0%, #F1FAF4 70%, #E7F6EC 100%);
+            border: 3px solid #0F7A42;
+            box-shadow:
+                0 22px 45px -12px rgba(10, 60, 32, 0.2),
+                0 0 0 6px #FFFFFF,
+                0 0 0 8px rgba(15, 122, 66, 0.3);
+            position: relative;
+        }
+        .deck-card-speed { border-color: #059669; box-shadow: 0 22px 45px -12px rgba(5,150,105,0.2), 0 0 0 6px #FFFFFF, 0 0 0 8px rgba(16,185,129,0.4); }
+        .deck-card-missing { border-color: #D97706; box-shadow: 0 22px 45px -12px rgba(217,119,6,0.2), 0 0 0 6px #FFFFFF, 0 0 0 8px rgba(245,158,11,0.4); }
+        .deck-card-reverse { border-color: #7C3AED; box-shadow: 0 22px 45px -12px rgba(124,58,237,0.2), 0 0 0 6px #FFFFFF, 0 0 0 8px rgba(168,85,247,0.4); }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #138A4B 0%, #0B5D32 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            box-shadow: 0 4px 0 #063D20;
+            transition: all 0.15s ease;
+        }
+        .btn-gold:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 #063D20; filter: brightness(1.08); }
+        .btn-gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #063D20; }
+        .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .btn-emerald {
+            background: linear-gradient(180deg, #10B981 0%, #047857 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            box-shadow: 0 4px 0 #064E3B;
+            transition: all 0.15s ease;
+        }
+        .btn-emerald:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 #064E3B; filter: brightness(1.06); }
+
+        .vote-card-btn {
+            background: linear-gradient(160deg, #FFFFFF, #F1FAF4);
+            border: 2px solid #9AD5B5;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .vote-card-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            border-color: #D4AF37;
+            box-shadow: 0 14px 28px -8px rgba(212, 175, 55, 0.25);
+        }
+        .vote-card-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .btn-option {
+            background: linear-gradient(145deg, #FFFFFF, #EDF8F1);
+            border: 2px solid #A7DEC0;
+            transition: all 0.2s ease;
+        }
+        .btn-option:hover:not(:disabled) {
+            border-color: #0F7A42;
+            background: linear-gradient(145deg, #E6F6EC, #D5EFE0);
+            transform: translateY(-2px);
+        }
+
+        .leaderboard-item {
+            will-change: transform;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+        }
+
+        @keyframes cardDrawIn {
+            0% { opacity: 0; transform: translateY(26px) scale(0.94); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-card-draw { animation: cardDrawIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.03); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(24px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .fade-delay-1 { animation-delay: 0.08s; }
+        .fade-delay-2 { animation-delay: 0.16s; }
+        .fade-delay-3 { animation-delay: 0.24s; }
+        .fade-delay-4 { animation-delay: 0.32s; }
+
+        @keyframes dangerPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 12px rgba(239, 68, 68, 0.5); }
+            50% { transform: scale(1.06); box-shadow: 0 0 24px rgba(239, 68, 68, 0.9); }
+        }
+        .danger-pulse { animation: dangerPulse 0.8s infinite ease-in-out; }
+
+        @keyframes podiumRise {
+            0% { transform: translateY(55px) scale(0.85); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .animate-podium-1 { animation: podiumRise 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards; opacity: 0; }
+        .animate-podium-2 { animation: podiumRise 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s forwards; opacity: 0; }
+        .animate-podium-3 { animation: podiumRise 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s forwards; opacity: 0; }
+
+        @keyframes floatGain {
+            0% { opacity: 1; transform: translateY(0) scale(0.85); }
+            50% { opacity: 1; transform: translateY(-16px) scale(1.1); }
+            100% { opacity: 0; transform: translateY(-28px) scale(1); }
+        }
+        .floating-gain-badge {
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            animation: floatGain 1.4s ease-out forwards; pointer-events: none;
+        }
+
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #EAF5EE; }
+        ::-webkit-scrollbar-thumb { background: #86C9A4; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0F7A42; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-najd-gold selection:text-najd-bg">
+    <!-- Interactive Golden Ribbon Background -->
+    <div id="goldenCursorGlow" class="golden-cursor-glow hidden md:block" style="left: 50%; top: 35%;"></div>
+    <div class="golden-ribbon-bg" aria-hidden="true">
+        <svg id="goldenRibbonSvg" class="golden-ribbon-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="goldRibbonGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FDE047" stop-opacity="0.15"/>
+                    <stop offset="30%" stop-color="#FACC15" stop-opacity="0.72"/>
+                    <stop offset="55%" stop-color="#D4AF37" stop-opacity="0.88"/>
+                    <stop offset="80%" stop-color="#FEF08A" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#CA8A04" stop-opacity="0.20"/>
+                </linearGradient>
+                <linearGradient id="goldRibbonGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.18"/>
+                    <stop offset="45%" stop-color="#EAB308" stop-opacity="0.55"/>
+                    <stop offset="75%" stop-color="#FDE047" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#B45309" stop-opacity="0.15"/>
+                </linearGradient>
+            </defs>
+            <!-- Flowing Main Golden Ribbon -->
+            <path d="M-120 210 C 260 40, 560 410, 960 220 C 1220 95, 1380 260, 1580 150" stroke="url(#goldRibbonGrad1)" stroke-width="26" stroke-linecap="round"/>
+            <path class="ribbon-shimmer-stroke" d="M-120 210 C 260 40, 560 410, 960 220 C 1220 95, 1380 260, 1580 150" stroke="#FEF9C3" stroke-width="6" stroke-linecap="round"/>
+            <!-- Secondary Diagonal Golden Ribbon -->
+            <path d="M-100 760 C 320 590, 680 860, 1080 620 C 1300 490, 1450 610, 1600 540" stroke="url(#goldRibbonGrad2)" stroke-width="20" stroke-linecap="round"/>
+            <path class="ribbon-shimmer-stroke" d="M-100 760 C 320 590, 680 860, 1080 620 C 1300 490, 1450 610, 1600 540" stroke="#FEF08A" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-full max-w-sm px-4 pointer-events-none"></div>
+
+    <!-- Top Navigation -->
+    <header class="animate-fade-in-up bg-[#0C542D] text-white backdrop-blur border-b-4 border-[#EAB308] px-4 py-3 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white text-[#0C542D] flex items-center justify-center font-black text-xl shadow-lg border border-emerald-200 flex-shrink-0">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-amiri font-bold text-lg sm:text-2xl text-white leading-tight truncate">مجلس بطاقات الدرعية</h1>
+                    <p class="text-[11px] text-emerald-800 hidden sm:block truncate">تصويت البطاقات • إجابات فردية • إحصائيات التحدي</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                <button id="soundToggleBtn" onclick="toggleAudio()" class="w-9 h-9 rounded-lg bg-white/15 text-white hover:bg-white hover:text-[#0C542D] transition flex items-center justify-center" title="كتم/تشغيل الصوت">
+                    <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <div id="roleBadge" class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/30 text-xs font-semibold text-white">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="roleText">جاري الاتصال...</span>
+                </div>
+
+                <button id="switchRoleBtn" onclick="switchRoleModal()" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-white border border-white/30 transition font-bold">
+                    <i class="fa-solid fa-repeat me-1"></i> تبديل النمط
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-7xl mx-auto w-full p-3 sm:p-6 flex-grow flex flex-col justify-center">
+
+        <!-- ================= 1. ROLE SELECTION ================= -->
+        <section id="roleSelectSection" class="animate-fade-in-up w-full max-w-4xl mx-auto my-auto">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+                <div class="najdi-trim-top h-3 absolute top-0 left-0 right-0"></div>
+
+                <div class="mt-2 mb-6">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-najd-gold/15 text-najd-gold text-xs font-bold border border-najd-gold/40 mb-3">
+                        <i class="fa-solid fa-check-to-slot"></i> نظام تصويت البطاقات التفاعلي + GitHub &amp; QR
+                    </span>
+                    <h2 class="font-amiri text-3xl sm:text-5xl font-bold text-najd-sand mb-2">تحدي إمارة الدرعية التاريخي</h2>
+                    <p class="text-xs sm:text-sm text-najd-muted max-w-2xl mx-auto leading-relaxed">
+                        يدخل اللاعبون للغرفة، ثم يصوّتون في كل جولة على نوع البطاقة، وأعلى نوع يحصل على تصويت يبدأ الجولة ويجيب الجميع بشكل فردي!
+                    </p>
+                </div>
+
+                <!-- 3 Card Types Preview -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-7 text-right">
+                    <div class="animate-fade-in-up fade-delay-1 bg-najd-bg/90 border-2 border-emerald-500/50 rounded-2xl p-4 relative">
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 font-mono font-black text-xs">125 ن</span>
+                        <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-bolt"></i></div>
+                        <h3 class="font-bold text-sm text-emerald-700 mb-1">بطاقة السرعة</h3>
+                        <p class="text-[11px] text-najd-muted leading-relaxed">تبدأ بـ 125 نقطة وتنقص 5 نقاط كل ثانية (عداد أعلى اليسار). عند الصفر تفشل!</p>
+                    </div>
+                    <div class="animate-fade-in-up fade-delay-2 bg-najd-bg/90 border-2 border-amber-500/50 rounded-2xl p-4 relative">
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 font-mono font-black text-xs">250 ن</span>
+                        <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-600 flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-puzzle-piece"></i></div>
+                        <h3 class="font-bold text-sm text-amber-700 mb-1">بطاقة إكمال الناقص</h3>
+                        <p class="text-[11px] text-najd-muted leading-relaxed">أكمل الكلمة أو الاسم أو الإنجاز الناقص في الجملة لتحصد 250 نقطة.</p>
+                    </div>
+                    <div class="animate-fade-in-up fade-delay-3 bg-najd-bg/90 border-2 border-purple-500/50 rounded-2xl p-4 relative">
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-700 font-mono font-black text-xs">500 ن</span>
+                        <div class="w-9 h-9 rounded-lg bg-purple-500/20 text-purple-700 flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-shuffle"></i></div>
+                        <h3 class="font-bold text-sm text-purple-700 mb-1">بطاقة الكلمة المعكوسة</h3>
+                        <p class="text-[11px] text-najd-muted leading-relaxed">فك عكس الاسم أو المعلم التاريخي واكتبه بشكل صحيح لتحصد 500 نقطة.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <button onclick="initHostMode()" class="animate-fade-in-up fade-delay-3 glass-panel group hover:border-najd-gold p-6 rounded-2xl text-right transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-najd-gold/15 border border-najd-gold text-najd-gold flex items-center justify-center text-2xl mb-3 group-hover:bg-najd-gold group-hover:text-najd-bg transition">
+                                <i class="fa-solid fa-desktop"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-najd-gold mb-1.5">شاشة العرض الرئيسية (Host)</h3>
+                            <p class="text-xs text-najd-muted">تعرض رمز PIN وQR المكبر للانضمام، تدير التصويت، وتعرض إحصائيات الإجابات والمراكز.</p>
+                        </div>
+                        <div class="mt-5 flex items-center text-sm font-bold text-najd-gold">
+                            <span>فتح شاشة العرض</span> <i class="fa-solid fa-arrow-left ms-2"></i>
+                        </div>
+                    </button>
+
+                    <button onclick="initPlayerMode()" class="animate-fade-in-up fade-delay-4 glass-panel group hover:border-emerald-400 p-6 rounded-2xl text-right transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-700 flex items-center justify-center text-2xl mb-3 group-hover:bg-emerald-500 group-hover:text-white transition">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-emerald-700 mb-1.5">انضمام مشارك من الجوال (Player)</h3>
+                            <p class="text-xs text-najd-muted">أدخل رمز PIN واسمك، صوّت على نوع البطاقة في كل جولة، وأجب بشكل فردي من جوالك.</p>
+                        </div>
+                        <div class="mt-5 flex items-center text-sm font-bold text-emerald-700">
+                            <span>الانضمام كلاعب</span> <i class="fa-solid fa-arrow-left ms-2"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="najdi-trim-bottom h-3 absolute bottom-0 left-0 right-0"></div>
+            </div>
+        </section>
+
+        <!-- ================= 2. HOST LOBBY ================= -->
+        <section id="hostLobbySection" class="hidden animate-fade-in-up w-full max-w-5xl mx-auto space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border-2 border-najd-gold text-center">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex-1 text-center md:text-right space-y-2">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-najd-light text-najd-gold text-xs font-bold border border-najd-gold/40">
+                            <i class="fa-solid fa-key"></i> رمز الغرفة المباشر (PIN)
+                        </span>
+                        <h3 class="text-sm text-najd-muted">أدخل الرمز في جوالك أو امسح الـ QR للانضمام عبر GitHub Pages:</h3>
+                        <div id="hostPinDisplay" class="text-5xl sm:text-7xl font-black tracking-widest text-najd-gold font-mono my-2">------</div>
+                        <p id="networkStatusText" class="text-xs text-emerald-700 font-semibold flex items-center justify-center md:justify-start gap-2">
+                            <i class="fa-solid fa-signal animate-pulse"></i> جاري تهيئة الاتصال السحابي...
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border-4 border-najd-gold shadow-2xl flex flex-col items-center cursor-pointer hover:scale-[1.02] transition" onclick="openQrModal()">
+                        <div id="qrcodeCanvas" class="p-1"></div>
+                        <div class="mt-2 flex items-center gap-1.5 text-xs text-najd-bg font-extrabold bg-najd-gold/25 px-2.5 py-1 rounded border border-najd-gold">
+                            <i class="fa-solid fa-expand"></i> <span>تكبير رمز QR</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center md:items-end justify-center gap-3 w-full md:w-auto">
+                        <div class="bg-najd-bg/90 px-6 py-3.5 rounded-xl border border-najd-gold/30 text-center w-full">
+                            <div class="text-xs text-najd-muted">اللاعبون في الغرفة</div>
+                            <div id="connectedCount" class="text-4xl font-extrabold text-najd-gold">0</div>
+                        </div>
+                        <button onclick="startHostVotingPhase()" id="startQuizBtn" class="btn-gold w-full py-4 px-8 rounded-xl text-base sm:text-lg flex items-center justify-center gap-2 shadow-xl">
+                            <i class="fa-solid fa-check-to-slot"></i> بدء اللعبة والتصويت
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="flex justify-between items-center mb-3 pb-2 border-b border-najd-light">
+                        <h3 class="font-bold text-base text-najd-sand flex items-center gap-2"><i class="fa-solid fa-shield-halved text-najd-gold"></i> الفرق المسجلة</h3>
+                        <span id="teamsCountBadge" class="text-xs bg-najd-light px-2 py-0.5 rounded text-najd-sand font-bold">0 فرق</span>
+                    </div>
+                    <div id="lobbyTeamsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-h-[120px] max-h-[210px] overflow-y-auto p-1"></div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="flex justify-between items-center mb-3 pb-2 border-b border-najd-light">
+                        <h3 class="font-bold text-base text-najd-sand flex items-center gap-2"><i class="fa-solid fa-users text-najd-gold"></i> الفرسان المنضمون</h3>
+                        <span id="playersCountBadge" class="text-xs bg-najd-light px-2 py-0.5 rounded text-najd-sand font-bold">0 فرسان</span>
+                    </div>
+                    <div id="lobbyPlayersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-h-[120px] max-h-[210px] overflow-y-auto p-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. PLAYER JOIN & TEAM SELECT ================= -->
+        <section id="playerJoinSection" class="hidden animate-fade-in-up w-full max-w-md mx-auto my-auto">
+            <div class="glass-panel rounded-2xl p-6 space-y-5 relative overflow-hidden">
+                <div class="najdi-trim-top h-2 absolute top-0 left-0 right-0"></div>
+                <div class="text-center pt-2">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-najd-gold/20 border-2 border-najd-gold text-najd-gold flex items-center justify-center text-3xl mb-2">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h2 class="font-amiri text-2xl font-bold text-najd-sand">دخول غرفة التحدي</h2>
+                    <p class="text-xs text-najd-muted">أدخل رمز الغرفة واسمك للمشاركة في التصويت واللعب</p>
+                </div>
+
+                <form id="joinForm" onsubmit="handlePlayerPreJoin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-najd-gold mb-1">رمز اللعبة (PIN):</label>
+                        <input type="number" id="inputPin" required placeholder="أدخل الرمز PIN"
+                               class="w-full bg-najd-bg border-2 border-najd-light focus:border-najd-gold text-center text-2xl font-mono tracking-widest text-najd-sand rounded-xl py-2.5 px-4 outline-none"
+                               oninput="if(this.value.length > 6) this.value = this.value.slice(0,6)">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-najd-gold mb-1">اسم اللاعب:</label>
+                        <input type="text" id="inputPlayerName" required placeholder="أدخل اسمك الكريم"
+                               class="w-full bg-najd-bg border-2 border-najd-light focus:border-najd-gold text-najd-sand rounded-xl py-2.5 px-4 text-sm outline-none">
+                    </div>
+                    <button type="submit" id="joinSubmitBtn" class="btn-gold w-full py-3.5 rounded-xl text-base flex items-center justify-center gap-2">
+                        <span>دخول الغرفة</span> <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </form>
+                <div class="najdi-trim-bottom h-2 absolute bottom-0 left-0 right-0"></div>
+            </div>
+        </section>
+
+        <section id="playerTeamSelectSection" class="hidden animate-fade-in-up w-full max-w-md mx-auto my-auto">
+            <div class="glass-panel rounded-2xl p-6 space-y-4 relative overflow-hidden">
+                <div class="najdi-trim-top h-2 absolute top-0 left-0 right-0"></div>
+                <div class="text-center pt-2">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-500/40">
+                        <i class="fa-solid fa-door-open me-1"></i> داخل الغرفة
+                    </span>
+                    <h2 class="font-amiri text-2xl font-bold text-najd-sand mt-2">اختر فريقك أو أنشئ فريقاً</h2>
+                </div>
+
+                <div id="playerTeamCardsContainer" class="grid grid-cols-1 gap-2.5 max-h-[210px] overflow-y-auto p-1"></div>
+
+                <div class="border-t border-najd-light pt-3">
+                    <button type="button" onclick="toggleCustomTeamField()" class="w-full btn-emerald py-2.5 rounded-xl text-xs flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i> <span>إنشاء فريق جديد</span>
+                    </button>
+                    <div id="customTeamWrapper" class="hidden flex gap-2 mt-2">
+                        <input type="text" id="inputCustomTeam" placeholder="اسم الفريق الجديد..."
+                               class="w-full bg-najd-bg border-2 border-najd-gold text-najd-sand rounded-xl py-2 px-3 text-sm outline-none">
+                        <button type="button" onclick="confirmNewTeamCreation()" class="bg-najd-gold text-najd-bg font-bold px-4 py-1.5 rounded-xl text-xs flex-shrink-0">تأكيد</button>
+                    </div>
+                </div>
+
+                <button type="button" onclick="finalizePlayerTeamJoin()" class="btn-gold w-full py-3.5 rounded-xl text-base flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i> تأكيد والانتظار للتصويت
+                </button>
+                <div class="najdi-trim-bottom h-2 absolute bottom-0 left-0 right-0"></div>
+            </div>
+        </section>
+
+        <!-- ================= 4. HOST VOTING SCREEN ================= -->
+        <section id="hostVoteSection" class="hidden animate-fade-in-up w-full max-w-5xl mx-auto space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+                <div class="najdi-trim-top h-2.5 absolute top-0 left-0 right-0"></div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+                    <span id="hostVoteRoundBadge" class="bg-najd-gold text-najd-bg font-black px-4 py-1.5 rounded-xl text-sm">الجولة 1</span>
+                    <h2 class="font-amiri text-2xl sm:text-4xl font-bold text-najd-sand">تصويت اختيار نوع البطاقة</h2>
+                    <div class="flex items-center gap-2 bg-najd-bg px-4 py-1.5 rounded-xl border border-najd-gold/40">
+                        <i class="fa-regular fa-clock text-najd-gold"></i>
+                        <span id="hostVoteTimer" class="text-2xl font-mono font-black text-najd-gold">15</span>
+                        <span class="text-xs text-najd-muted">ث</span>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-najd-muted mb-6">
+                    يصوّت اللاعبون الآن لاختيار نوع البطاقة؛ أعلى نوع يحصل على تصويت ستبدأ به الجولة ويجيب الجميع بشكل فردي!
+                </p>
+
+                <!-- 3 Votable Card Types on Host -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-right">
+                    <!-- Speed Vote Card -->
+                    <div id="hostVoteCard-speed" class="vote-card-btn rounded-2xl p-5 border-emerald-500/60 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-xl"><i class="fa-solid fa-bolt"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-700 font-mono font-black text-xs">125 نقطة (-5/ث)</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-emerald-700 mb-1">بطاقة تحدي السرعة</h3>
+                            <p class="text-xs text-najd-muted mb-3">متبقي في الرزمة: <span id="remCount-speed" class="font-bold text-najd-sand">30</span> بطاقات</p>
+                        </div>
+                        <div class="space-y-2 pt-2 border-t border-najd-light/50">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-najd-muted">الأصوات:</span>
+                                <span id="voteCount-speed" class="text-xl font-mono text-emerald-700">0</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-najd-bg rounded-full overflow-hidden">
+                                <div id="voteBar-speed" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Missing Word Vote Card -->
+                    <div id="hostVoteCard-missing" class="vote-card-btn rounded-2xl p-5 border-amber-500/60 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-600 flex items-center justify-center text-xl"><i class="fa-solid fa-puzzle-piece"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-700 font-mono font-black text-xs">250 نقطة</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-amber-700 mb-1">بطاقة إكمال الناقص</h3>
+                            <p class="text-xs text-najd-muted mb-3">متبقي في الرزمة: <span id="remCount-missing" class="font-bold text-najd-sand">30</span> بطاقات</p>
+                        </div>
+                        <div class="space-y-2 pt-2 border-t border-najd-light/50">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-najd-muted">الأصوات:</span>
+                                <span id="voteCount-missing" class="text-xl font-mono text-amber-600">0</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-najd-bg rounded-full overflow-hidden">
+                                <div id="voteBar-missing" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reversed Word Vote Card -->
+                    <div id="hostVoteCard-reverse" class="vote-card-btn rounded-2xl p-5 border-purple-500/60 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="w-11 h-11 rounded-xl bg-purple-500/20 text-purple-700 flex items-center justify-center text-xl"><i class="fa-solid fa-shuffle"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-700 font-mono font-black text-xs">500 نقطة</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-purple-700 mb-1">بطاقة الكلمة المعكوسة</h3>
+                            <p class="text-xs text-najd-muted mb-3">متبقي في الرزمة: <span id="remCount-reverse" class="font-bold text-najd-sand">30</span> بطاقات</p>
+                        </div>
+                        <div class="space-y-2 pt-2 border-t border-najd-light/50">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-najd-muted">الأصوات:</span>
+                                <span id="voteCount-reverse" class="text-xl font-mono text-purple-700">0</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-najd-bg rounded-full overflow-hidden">
+                                <div id="voteBar-reverse" class="h-full bg-purple-400 transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-najd-light/40">
+                    <div class="text-xs text-najd-muted">
+                        إجمالي المصوتين: <span id="totalVotesCount" class="font-bold text-najd-gold">0</span>
+                    </div>
+                    <button onclick="finalizeVotingAndDrawCard()" class="btn-gold px-6 py-3 rounded-xl text-sm flex items-center gap-2">
+                        <span>اعتماد أعلى تصويت وبدء الجولة</span> <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+
+                <div class="najdi-trim-bottom h-2.5 absolute bottom-0 left-0 right-0"></div>
+            </div>
+        </section>
+
+        <!-- ================= 5. PLAYER VOTING SCREEN ================= -->
+        <section id="playerVoteSection" class="hidden animate-fade-in-up w-full max-w-md mx-auto space-y-4 my-auto">
+            <div class="glass-panel rounded-2xl p-5 space-y-4 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-najd-gold/20 text-najd-gold text-xs font-bold border border-najd-gold/40">
+                    <i class="fa-solid fa-check-to-slot me-1"></i> تصويت الجولة
+                </span>
+                <h2 class="font-amiri text-2xl font-bold text-najd-sand">صوّت لنوع البطاقة التالية</h2>
+                <p class="text-xs text-najd-muted">أعلى تصويت من اللاعبين سيحدد بطاقة هذه الجولة:</p>
+
+                <div id="playerVoteOptions" class="space-y-3 text-right"></div>
+
+                <div id="playerVoteStatus" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500 text-emerald-800 text-xs font-bold"></div>
+            </div>
+        </section>
+
+        <!-- ================= 6. HOST CARD QUESTION SCREEN ================= -->
+        <section id="hostQuestionSection" class="hidden w-full max-w-5xl mx-auto space-y-5">
+            <div class="flex flex-wrap justify-between items-center bg-najd-surface/95 p-3.5 sm:p-4 rounded-xl border border-najd-gold/40 gap-3">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <span id="questionNumBadge" class="bg-najd-gold text-najd-bg font-black px-3 py-1 rounded-lg text-xs sm:text-sm">الجولة 1</span>
+                    <span id="questionCategoryBadge" class="text-xs text-najd-sand bg-najd-bg px-3 py-1 rounded-md border border-najd-light">تأسيس الدرعية</span>
+                    <span id="hostWinningVoteBadge" class="text-xs text-emerald-700 bg-emerald-50 px-3 py-1 rounded-md border border-emerald-500/40 font-bold"></span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span id="hostCardRuleHint" class="text-xs text-najd-gold hidden md:inline-block font-semibold"></span>
+                    <div class="flex items-center gap-2 bg-najd-bg px-3 py-1 rounded-lg border border-najd-gold/30">
+                        <i class="fa-regular fa-clock text-najd-gold"></i>
+                        <span id="timerText" class="text-xl font-mono font-bold text-najd-gold">25</span>
+                        <span class="text-[11px] text-najd-muted">ث</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Physical Playing Card -->
+            <div id="hostPlayingCard" class="deck-card animate-card-draw rounded-3xl p-6 sm:p-10 pt-16 sm:pt-14 text-center relative overflow-hidden">
+                <div class="najdi-trim-top h-2.5 absolute top-0 left-0 right-0"></div>
+
+                <!-- TOP-LEFT LIVE POINTS COUNTER -->
+                <div id="hostTopLeftPointsBadge" class="absolute top-5 left-5 z-20 flex flex-col items-center justify-center px-4 py-2 rounded-2xl border-2 shadow-2xl transition-all duration-300 bg-najd-bg/95 border-emerald-400">
+                    <span class="text-[10px] font-bold text-najd-muted leading-none mb-1" id="hostPointsLabel">النقاط المتاحة</span>
+                    <div class="flex items-baseline gap-1">
+                        <span id="hostLivePointsValue" class="text-2xl sm:text-3xl font-black font-mono text-emerald-700 leading-none">125</span>
+                        <span class="text-[10px] font-bold text-najd-gold">ن</span>
+                    </div>
+                </div>
+
+                <!-- TOP-RIGHT CARD TYPE BADGE -->
+                <div id="hostCardTypeBadge" class="absolute top-5 right-5 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border shadow-lg">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>بطاقة تحدي السرعة</span>
+                </div>
+
+                <div class="mt-4 sm:mt-2 space-y-6">
+                    <h2 id="hostQuestionText" class="font-amiri text-2xl sm:text-4xl font-bold text-najd-sand leading-relaxed min-h-[80px] flex flex-col items-center justify-center gap-3"></h2>
+                    <div id="hostCardInteractiveArea" class="mt-6"></div>
+
+                    <div id="hostSpeedFailBanner" class="hidden animate-pop-in bg-red-50 border-2 border-red-500 text-red-800 rounded-2xl p-4 max-w-lg mx-auto shadow-xl">
+                        <div class="flex items-center justify-center gap-2 text-lg font-black text-red-600 mb-1">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            <span>لقد فشلت في حل السؤال!</span>
+                        </div>
+                        <p class="text-xs text-red-800/80">وصل عداد نقاط بطاقة السرعة إلى الصفر.</p>
+                    </div>
+                </div>
+
+                <div class="najdi-trim-bottom h-2.5 absolute bottom-0 left-0 right-0"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-3 px-1">
+                <div class="text-xs text-najd-muted">
+                    <i class="fa-solid fa-users me-1 text-najd-gold"></i>
+                    إجابات اللاعبين الفردية: <span id="answersSubmittedCount" class="font-bold text-najd-gold">0</span>
+                </div>
+                <button onclick="skipQuestionTimer()" class="text-xs bg-najd-light hover:bg-najd-light/80 border border-najd-gold/40 text-najd-sand px-5 py-2.5 rounded-xl transition font-bold">
+                    إنهاء الجولة وعرض الإحصائيات <i class="fa-solid fa-chart-bar ms-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 7. PLAYER INDIVIDUAL ANSWER SCREEN ================= -->
+        <section id="playerAnswerSection" class="hidden animate-fade-in-up w-full max-w-md mx-auto space-y-4 my-auto">
+            <div class="bg-najd-surface border border-najd-gold/40 p-3 rounded-xl flex justify-between items-center text-xs relative">
+                <div class="truncate max-w-[35%]">
+                    <span class="text-najd-muted">اللاعب:</span>
+                    <span id="playerBadgeName" class="font-bold text-najd-gold ms-1">-</span>
+                </div>
+                <div class="truncate max-w-[35%]">
+                    <span class="text-najd-muted">الفريق:</span>
+                    <span id="playerBadgeTeam" class="font-bold text-najd-sand ms-1">-</span>
+                </div>
+                <div class="relative flex-shrink-0" id="playerScoreWrapper">
+                    <span class="text-najd-muted">النقاط:</span>
+                    <span id="playerBadgeScore" class="font-bold text-emerald-700 ms-1 font-mono text-sm">0</span>
+                </div>
+            </div>
+
+            <div id="playerPlayingCard" class="deck-card rounded-2xl p-5 pt-14 relative overflow-hidden">
+                <!-- TOP-LEFT LIVE POINTS COUNTER -->
+                <div id="playerTopLeftPointsBadge" class="hidden absolute top-3 left-3 z-20 flex flex-col items-center justify-center px-3 py-1.5 rounded-xl border-2 shadow-lg bg-najd-bg/95 border-emerald-400">
+                    <span class="text-[9px] font-bold text-najd-muted leading-none mb-0.5">النقاط</span>
+                    <span id="playerLivePointsValue" class="text-lg font-black font-mono text-emerald-700 leading-none">125</span>
+                </div>
+
+                <!-- TOP-RIGHT CARD TYPE -->
+                <div id="playerCardTypeBadge" class="hidden absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold border"></div>
+
+                <div id="playerQuestionPreview" class="text-sm sm:text-base font-bold text-najd-sand leading-relaxed text-center mb-4">
+                    بانتظار بدء التصويت من شاشة العرض...
+                </div>
+
+                <div id="playerOptionsContainer" class="space-y-3">
+                    <div class="text-center py-6 text-najd-gold">
+                        <i class="fa-solid fa-hourglass-half text-3xl animate-spin mb-3"></i>
+                        <p class="text-xs">استعد للتصويت والجولة القادمة...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="playerFeedbackBox" class="hidden p-4 rounded-xl text-center font-bold text-sm"></div>
+        </section>
+
+        <!-- ================= 8. ROUND RESULTS, ANSWER STATS & RANKINGS ================= -->
+        <section id="leaderboardSection" class="hidden animate-fade-in-up w-full max-w-5xl mx-auto space-y-6">
+            <!-- Answer Distribution & Correct Answer Box -->
+            <div class="glass-panel p-5 sm:p-6 rounded-2xl border-2 border-najd-gold space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-najd-light">
+                    <h3 class="font-amiri text-2xl font-bold text-najd-gold flex items-center gap-2">
+                        <i class="fa-solid fa-square-poll-vertical"></i> الإجابة الصحيحة وإحصائيات إجابات اللاعبين
+                    </h3>
+                    <span id="roundSummaryCounts" class="text-xs bg-najd-bg px-3 py-1 rounded-full border border-najd-gold/30 text-najd-sand font-bold"></span>
+                </div>
+
+                <!-- Correct Answer Highlight -->
+                <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-700 text-xl"></i>
+                        <div>
+                            <div class="text-[11px] text-emerald-700 font-bold">الإجابة الصحيحة للبطاقة</div>
+                            <div id="roundCorrectAnswerText" class="text-base sm:text-lg font-black text-emerald-900"></div>
+                        </div>
+                    </div>
+                    <div id="roundCorrectPlayersCount" class="text-xs font-extrabold bg-emerald-500/20 text-emerald-700 px-3 py-1.5 rounded-lg border border-emerald-400/50"></div>
+                </div>
+
+                <!-- Distribution of All Answers (Correct + Other Answers) -->
+                <div id="answerDistributionGrid" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Rankings (Based on Distributed Points) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-panel p-5 rounded-2xl">
+                    <h3 class="font-bold text-lg text-emerald-700 mb-3 pb-2 border-b border-najd-light flex items-center gap-2">
+                        <i class="fa-solid fa-crown"></i> ترتيب المراكز الفردية (حسب النقاط)
+                    </h3>
+                    <div id="playersLeaderboardList" class="space-y-2.5 relative min-h-[220px] max-h-[320px] overflow-y-auto"></div>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl">
+                    <h3 class="font-bold text-lg text-najd-gold mb-3 pb-2 border-b border-najd-light flex items-center gap-2">
+                        <i class="fa-solid fa-trophy"></i> ترتيب مجموع نقاط الفرق
+                    </h3>
+                    <div id="teamsLeaderboardList" class="space-y-2.5 max-h-[320px] overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 pt-1">
+                <button id="nextQuestionBtn" onclick="nextRoundOrFinish()" class="btn-gold py-3.5 px-8 rounded-xl text-base flex items-center gap-2 shadow-xl">
+                    <span>تصويت الجولة التالية</span> <i class="fa-solid fa-check-to-slot"></i>
+                </button>
+                <button onclick="renderFinalVictoryView()" class="bg-najd-light hover:bg-najd-light/80 border border-najd-gold/40 text-najd-sand py-3.5 px-6 rounded-xl text-sm font-bold transition">
+                    إنهاء وعرض التتويج النهائي <i class="fa-solid fa-trophy text-najd-gold ms-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 9. FINAL VICTORY PODIUM ================= -->
+        <section id="finalVictorySection" class="hidden animate-fade-in-up w-full max-w-5xl mx-auto space-y-8 text-center my-auto">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border-2 border-najd-gold relative overflow-hidden">
+                <div class="najdi-trim-top h-3 absolute top-0 left-0 right-0"></div>
+                <div class="text-amber-600 text-5xl mb-2"><i class="fa-solid fa-trophy"></i></div>
+                <h2 class="font-amiri text-4xl sm:text-5xl font-extrabold text-najd-gold mb-2">التتويج النهائي لمجلس الدرعية</h2>
+                <p class="text-xs sm:text-sm text-najd-muted max-w-lg mx-auto mb-8">المراكز النهائية بناءً على نقاط بطاقات السرعة (125) وإكمال الناقص (250) والمعكوسة (500)</p>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-6 items-end mb-10 max-w-2xl mx-auto">
+                    <div id="podium2" class="order-1 animate-podium-2 bg-najd-bg border-2 border-gray-400 p-4 rounded-t-xl flex flex-col items-center h-44 justify-end shadow-xl">
+                        <i class="fa-solid fa-medal text-gray-300 text-2xl mb-1"></i>
+                        <span id="podium2Name" class="font-bold text-xs sm:text-sm text-najd-sand truncate w-full">-</span>
+                        <span id="podium2Team" class="text-[10px] text-najd-gold truncate w-full">-</span>
+                        <span id="podium2Score" class="text-xs text-emerald-700 font-mono font-bold mt-1">0 ن</span>
+                        <div class="w-full bg-gray-500/30 h-12 rounded mt-2 flex items-center justify-center font-bold text-gray-300">2</div>
+                    </div>
+
+                    <div id="podium1" class="order-2 animate-podium-1 bg-najd-light/80 border-4 border-najd-gold p-4 rounded-t-2xl flex flex-col items-center h-56 justify-end shadow-2xl">
+                        <i class="fa-solid fa-crown text-najd-gold text-4xl mb-1 animate-bounce"></i>
+                        <span id="podium1Name" class="font-black text-sm sm:text-base text-najd-gold truncate w-full">-</span>
+                        <span id="podium1Team" class="text-xs text-najd-sand font-bold truncate w-full">-</span>
+                        <span id="podium1Score" class="text-sm text-emerald-700 font-mono font-bold mt-1">0 ن</span>
+                        <div class="w-full bg-najd-gold text-najd-bg h-20 rounded-t-lg mt-2 flex items-center justify-center text-2xl font-black">1</div>
+                    </div>
+
+                    <div id="podium3" class="order-3 animate-podium-3 bg-najd-bg border-2 border-amber-700 p-4 rounded-t-xl flex flex-col items-center h-36 justify-end shadow-xl">
+                        <i class="fa-solid fa-award text-amber-600 text-xl mb-1"></i>
+                        <span id="podium3Name" class="font-bold text-xs sm:text-sm text-najd-sand truncate w-full">-</span>
+                        <span id="podium3Team" class="text-[10px] text-najd-gold truncate w-full">-</span>
+                        <span id="podium3Score" class="text-xs text-emerald-700 font-mono font-bold mt-1">0 ن</span>
+                        <div class="w-full bg-amber-800/30 h-8 rounded mt-2 flex items-center justify-center font-bold text-amber-600">3</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-right border-t border-najd-light pt-6">
+                    <div class="bg-najd-bg/90 p-4 rounded-xl border border-najd-light">
+                        <h4 class="font-bold text-sm text-emerald-700 mb-3 pb-2 border-b border-najd-light/50"><i class="fa-solid fa-users me-1"></i> الترتيب الفردي الكامل</h4>
+                        <div id="finalPlayersList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+                    </div>
+                    <div class="bg-najd-bg/90 p-4 rounded-xl border border-najd-light">
+                        <h4 class="font-bold text-sm text-najd-gold mb-3 pb-2 border-b border-najd-light/50"><i class="fa-solid fa-shield-halved me-1"></i> ترتيب مجموع نقاط الفرق</h4>
+                        <div id="finalTeamsList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <div class="pt-7">
+                    <button onclick="restartGame()" class="btn-gold py-3.5 px-8 rounded-xl text-base">
+                        <i class="fa-solid fa-rotate-right me-2"></i> مسابقة جديدة
+                    </button>
+                </div>
+                <div class="najdi-trim-bottom h-3 absolute bottom-0 left-0 right-0"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="animate-fade-in-up fade-delay-2 relative z-10 bg-[#0C542D] text-emerald-100 border-t-4 border-[#EAB308] py-3 text-center text-xs">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>مجلس بطاقات الدرعية التاريخي | تصويت البطاقات والتنافس الفردي</div>
+            <div class="flex items-center gap-2 text-white font-bold"><i class="fa-solid fa-tree text-emerald-700"></i> الهوية الخضراء والبيضاء</div>
+        </div>
+    </footer>
+
+    <!-- Switch Role Modal -->
+    <div id="roleModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="glass-panel rounded-xl p-6 max-w-sm w-full text-center space-y-4">
+            <h3 class="text-lg font-bold text-najd-sand">تبديل نمط اللعب؟</h3>
+            <p class="text-xs text-najd-muted">الانتقال سيعيدك لشاشة الاختيار الرئيسية.</p>
+            <div class="flex gap-2">
+                <button onclick="confirmSwitchRole()" class="btn-gold flex-1 py-2 rounded-lg text-sm">نعم، أبدل</button>
+                <button onclick="closeRoleModal()" class="bg-najd-light text-najd-sand flex-1 py-2 rounded-lg text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Fullscreen Modal -->
+    <div id="qrModal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl p-8 border-2 border-najd-gold max-w-lg w-full text-center space-y-6 relative">
+            <button onclick="closeQrModal()" class="absolute top-4 left-4 text-najd-sand hover:text-najd-gold text-2xl"><i class="fa-solid fa-xmark"></i></button>
+            <div>
+                <span class="text-xs font-bold text-najd-gold uppercase tracking-widest">رمز الانضمام المباشر</span>
+                <h2 id="modalPinDisplay" class="text-6xl sm:text-7xl font-black text-najd-gold font-mono tracking-widest">------</h2>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border-4 border-najd-gold inline-block shadow-2xl mx-auto">
+                <div id="modalQrCanvas" class="flex justify-center"></div>
+            </div>
+            <p class="text-sm text-najd-sand font-bold">امسح الكود بكاميرا الجوال للانضمام المباشر عبر GitHub</p>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. DECK OF 18 CARDS (6 Speed, 6 Missing Word, 6 Reversed Word)
+           ========================================================================= */
+        const LOCAL_CHANNEL_NAME = "diriyah_green_quiz_channel";
+
+        const QUIZ_CARDS = [
+            // ================= 1. SPEED CARDS (30 Questions | 125 pts, -5/sec) =================
+            { type: 'speed', cat: 'تأسيس الدرعية', q: 'في أي عام هجري تم تأسيس إمارة الدرعية على يد مانع المريدي؟', options: ['850 هـ (1446 م)', '1139 هـ (1727 م)', '1200 هـ (1785 م)', '700 هـ (1300 م)'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'جغرافية الدرعية', q: 'ما اسم الوادي الشهير الذي تقع على ضفافه إمارة الدرعية؟', options: ['وادي الرمة', 'وادي حنيفة', 'وادي الدواسر', 'وادي تثليث'], correct: 1, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'أحداث تاريخية', q: 'في أي عام تم التحالف التاريخي بين الإمام محمد بن سعود والشيخ محمد بن عبدالوهاب بالدرعية؟', options: ['1157 هـ (1744 م)', '1139 هـ (1727 م)', '1233 هـ (1818 م)', '1050 هـ (1640 م)'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'تأسيس الدرعية', q: 'ما سبب تسمية الدرعية بهذا الاسم؟', options: ['نسبة إلى الدروع الحديدية', 'نسبة إلى عشيرة الدروع من بني حنيفة', 'نسبة إلى موقعها بين جبلين', 'نسبة إلى وادي حنيفة'], correct: 1, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'الهوية النجدية', q: 'ما الأسلوب المعماري الأصيل الذي بُنيت به أسوار وقصور الدرعية القديمة؟', options: ['النجدي الطيني', 'الحجازي الرواشين', 'العثماني الحجري', 'الأندلسي'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'معارك الدفاع', q: 'كم استمر حصار القوات الغازية للدرعية قبل سقوطها عام 1233هـ؟', options: ['حوالي 6 أشهر', 'شهر واحد', 'سنة كاملة', '3 أسابيع'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'تأسيس الدولة الأولى', q: 'في أي عام تولى الإمام محمد بن سعود حكم الدرعية مؤسساً الدولة السعودية الأولى؟', options: ['1139 هـ (1727 م)', '850 هـ (1446 م)', '1157 هـ (1744 م)', '1240 هـ (1824 م)'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'العمارة والآثار', q: 'أي حي في الدرعية مسجل ضمن قائمة التراث العالمي في اليونسكو؟', options: ['حي البجيري', 'حي الطريف', 'حي المريسي', 'حي سمحان'], correct: 1, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'تاريخ السعودية', q: 'في أي يوم من كل عام تحتفي المملكة بيوم التأسيس؟', options: ['23 سبتمبر', '11 مارس', '22 فبراير', '15 يناير'], correct: 2, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'أئمة الدولة', q: 'من هو الإمام الذي عُرف بـ "سعود الكبير" وبلغت الدولة في عهده أقصى اتساع؟', options: ['سعود بن عبدالعزيز بن محمد', 'محمد بن سعود', 'عبدالله بن سعود', 'تركي بن عبدالله'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'تأسيس الدرعية', q: 'من هو ابن عم مانع المريدي الذي دعاه من شرقي الجزيرة العربية ومنحه المليبد وغصيبة؟', options: ['ابن درع', 'ابن معمر', 'ابن دواس', 'ابن عريعر'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'معارك الدفاع', q: 'من هو قائد الحملة التي حاصرت الدرعية عام 1233هـ؟', options: ['طوسون باشا', 'إبراهيم باشا', 'سليمان باشا', 'خسرو باشا'], correct: 1, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'العمارة والآثار', q: 'ما اسم القصر الرئيسي للحكم في حي الطريف بالدرعية؟', options: ['قصر المصمك', 'قصر المربع', 'قصر سلوى', 'قصر شبرا'], correct: 2, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'جغرافية الدرعية', q: 'أين تقع الدرعية بالنسبة لمدينة الرياض الحالية؟', options: ['شمال غرب الرياض', 'جنوب شرق الرياض', 'شمال شرق الرياض', 'جنوب غرب الرياض'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'تأسيس الدرعية', q: 'ما هي البلدة التي قدم منها مانع المريدي قبل وصوله إلى وادي حنيفة؟', options: ['الدرعية بالقطيف (شرقي الجزيرة)', 'الأحساء', 'ينبع', 'نجران'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'العمارة والآثار', q: 'ما اسم الحي الذي كان مركزاً علمياً ودينياً في الدرعية؟', options: ['حي غصيبة', 'حي البجيري', 'حي الطريف', 'حي العلب'], correct: 1, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'أئمة الدولة', q: 'كم عدد أئمة الدولة السعودية الأولى الذين حكموا من الدرعية؟', options: ['4 أئمة', '3 أئمة', '6 أئمة', '5 أئمة'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'أئمة الدولة', q: 'من هو ثاني أئمة الدولة السعودية الأولى بعد الإمام محمد بن سعود؟', options: ['الإمام عبدالعزيز بن محمد', 'الإمام سعود بن عبدالعزيز', 'الإمام عبدالله بن سعود', 'الإمام فيصل بن تركي'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'معارك تاريخية', q: 'ما المعركة الشهيرة التي انتصر فيها أهل الدرعية قرب أراضيهم عام 1160هـ؟', options: ['معركة الحائر', 'معركة الرقية والعدوة', 'معركة بسل', 'معركة تربة'], correct: 1, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'العمارة والآثار', q: 'ما نوع الخشب المحلي الذي استُخدم في صناعة أبواب وأسقف قصور الدرعية؟', options: ['خشب الصنوبر', 'خشب الأثل', 'خشب الساج', 'خشب الأرز'], correct: 1, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'تاريخ السعودية', q: 'متى سقطت الدرعية عاصمة الدولة السعودية الأولى؟', options: ['1233 هـ (1818 م)', '1200 هـ (1785 م)', '1157 هـ (1744 م)', '1240 هـ (1824 م)'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'رؤية المملكة', q: 'في أي عام تم تسجيل حي الطريف بالدرعية في قائمة التراث العالمي لليونسكو؟', options: ['2010 م', '2005 م', '2018 م', '2022 م'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'أحداث تاريخية', q: 'من هو مؤسس الدولة السعودية الثانية بعد سقوط الدرعية بسنوات قليلة؟', options: ['الإمام تركي بن عبدالله', 'الإمام محمد بن سعود', 'الإمام فيصل بن تركي', 'الملك عبدالعزيز'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'الهوية النجدية', q: 'بماذا تُعرف الزخارف المثلثة البارزة على جدران وأسوار الدرعية الطينية؟', options: ['الشرفات والطرمات النجدية', 'المقرنصات', 'الأرابيسك', 'الرواشين'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'تأسيس الدرعية', q: 'ما اسما الموضعين اللذين استقر فيهما مانع المريدي عند تأسيس الدرعية؟', options: ['المليبد وغصيبة', 'الطريف والبجيري', 'منفوحة والرياض', 'العيينة وحريملاء'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'أئمة الدولة', q: 'من هو آخر أئمة الدولة السعودية الأولى؟', options: ['الإمام عبدالله بن سعود', 'الإمام سعود بن عبدالعزيز', 'الإمام عبدالعزيز بن محمد', 'الإمام مشاري بن سعود'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'أحداث تاريخية', q: 'ما اسم الديوان المالي الذي نظّم الزكاة والموارد في الدولة السعودية الأولى؟', options: ['بيت المال', 'ديوان الخراج', 'دار السكة', 'الخزينة الملكية'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'العمارة والآثار', q: 'ما اسم المسجد التاريخي المجاور لقصر سلوى في حي الطريف؟', options: ['مسجد الإمام محمد بن سعود', 'مسجد قباء', 'مسجد المربع', 'مسجد الراجحي'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'تاريخ السعودية', q: 'ما اسم العطلة والتكريم الوطني المرتبط بذكرى تأسيس الدولة السعودية الأولى في الدرعية؟', options: ['يوم التأسيس', 'يوم العلم', 'اليوم الوطني', 'يوم الدرعية'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+            { type: 'speed', cat: 'رؤية المملكة', q: 'ما الهدف الرئيسي من مشروع بوابة الدرعية الحالي؟', options: ['تحويلها لوجهة ثقافية وسياحية عالمية', 'إنشاء منطقة صناعية', 'تحويلها لميناء بري', 'هدم المباني الطينية'], correct: 0, basePoints: 125, decayPerSec: 5, duration: 25 },
+
+            // ================= 2. MISSING WORD / NAME / ACHIEVEMENT CARDS (30 Questions | 250 pts) =================
+            { type: 'missing', cat: 'تأسيس الدولة الأولى', beforeBlank: 'تولى الإمام', afterBlank: 'حكم الدرعية عام 1139هـ (1727م) وأسس الدولة السعودية الأولى.', hint: 'اسم الإمام المؤسس (3 كلمات)', answer: 'محمد بن سعود', accepts: ['محمد بن سعود', 'الامام محمد بن سعود'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'تأسيس الدرعية', beforeBlank: 'قدم الجد الأكبر للأسرة المالكة', afterBlank: 'من شرقي الجزيرة العربية وأسس الدرعية عام 850هـ.', hint: 'مؤسس إمارة الدرعية', answer: 'مانع المريدي', accepts: ['مانع المريدي', 'مانع'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'العمارة والآثار', beforeBlank: 'يُعد حي', afterBlank: 'المركز العلمي والديني بالدرعية حيث عقد الشيخ محمد بن عبدالوهاب دروسه.', hint: 'الحي المقابل لحي الطريف', answer: 'البجيري', accepts: ['البجيري', 'بجيري', 'حي البجيري'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أئمة الدولة', beforeBlank: 'بلغت الدولة السعودية الأولى أقصى اتساعها في عهد الإمام', afterBlank: 'الملقب بسعود الكبير.', hint: 'سعود بن ____', answer: 'سعود بن عبدالعزيز', accepts: ['سعود بن عبدالعزيز', 'سعود الكبير', 'سعود'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'معارك الدفاع', beforeBlank: 'استبسل آخر أئمة الدولة السعودية الأولى الإمام', afterBlank: 'في الدفاع عن الدرعية خلال حصار عام 1233هـ.', hint: 'عبدالله بن ____', answer: 'عبدالله بن سعود', accepts: ['عبدالله بن سعود', 'عبدالله'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'العمارة والآثار', beforeBlank: 'بُنيت قصور حي الطريف باستخدام الطين وجذوع النخيل وخشب', afterBlank: 'المتانة.', hint: 'نوع خشب نجدي شهير', answer: 'الأثل', accepts: ['الاثل', 'أثل', 'خشب الاثل'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'جغرافية الدرعية', beforeBlank: 'تقع إمارة الدرعية على ضفاف وادي', afterBlank: 'الذي منحها خصوبة زراعية وموقعاً حصيناً.', hint: 'أشهر وادي في نجد', answer: 'حنيفة', accepts: ['حنيفة', 'وادي حنيفة'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'العمارة والآثار', beforeBlank: 'يقع قصر', afterBlank: 'في قلب حي الطريف وكان مقراً لحكم أئمة الدولة السعودية الأولى.', hint: 'قصر الحكم التاريخي بالدرعية', answer: 'سلوى', accepts: ['سلوى', 'قصر سلوى'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'تأسيس الدرعية', beforeBlank: 'منح', afterBlank: 'ابن عمه مانع المريدي موضعي المليبد وغصيبة عند قدومه لوادي حنيفة.', hint: 'حاكم حجر اليمامة آنذاك', answer: 'ابن درع', accepts: ['ابن درع', 'الدرع'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'العمارة والآثار', beforeBlank: 'سُجّل حي', afterBlank: 'في الدرعية ضمن قائمة التراث العالمي لليونسكو عام 2010م.', hint: 'حي الملوك والأئمة', answer: 'الطريف', accepts: ['الطريف', 'طريف', 'حي الطريف'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'تأسيس الدرعية', beforeBlank: 'يُعتبر حي', afterBlank: 'أول منطقة سكنها مانع المريدي عند تأسيسه للدرعية.', hint: 'أحد أقدم أحياء الدرعية', answer: 'غصيبة', accepts: ['غصيبة', 'حي غصيبة'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أحداث تاريخية', beforeBlank: 'في عام 1157هـ تم الاتفاق التاريخي بين الإمام محمد بن سعود والشيخ', afterBlank: 'لنشر التوحيد وتوحيد البلاد.', hint: 'الشيخ المصلح في الدرعية', answer: 'محمد بن عبدالوهاب', accepts: ['محمد بن عبدالوهاب', 'الشيخ محمد بن عبدالوهاب'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أئمة الدولة', beforeBlank: 'تولى الإمام', afterBlank: 'الحكم بعد وفاة والده الإمام محمد بن سعود عام 1179هـ.', hint: 'ثاني أئمة الدولة السعودية الأولى', answer: 'عبدالعزيز بن محمد', accepts: ['عبدالعزيز بن محمد', 'الامام عبدالعزيز بن محمد', 'عبدالعزيز'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'تاريخ السعودية', beforeBlank: 'تحتفي المملكة العربية السعودية في 22 فبراير من كل عام بذكرى يوم', afterBlank: 'المرتبط بتولي الإمام محمد بن سعود.', hint: 'مناسبة 22 فبراير', answer: 'التأسيس', accepts: ['التأسيس', 'يوم التأسيس', 'تأسيس'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'تأسيس الدرعية', beforeBlank: 'سُمّيت الدرعية بهذا الاسم نسبة إلى عشيرة', afterBlank: 'من بني حنيفة.', hint: 'جمع درع', answer: 'الدروع', accepts: ['الدروع', 'دروع'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'معارك الدفاع', beforeBlank: 'قاد', afterBlank: 'الحملة الغازية التي حاصرت الدرعية لمدة ستة أشهر عام 1233هـ.', hint: 'ابن محمد علي باشا', answer: 'إبراهيم باشا', accepts: ['ابراهيم باشا', 'إبراهيم باشا'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أحداث تاريخية', beforeBlank: 'من أبرز إنجازات الإمام محمد بن سعود تأمين طرق', afterBlank: 'والتجارة في نجد.', hint: 'رحلة دينية سنوية للمشاعر المقدسة', answer: 'الحج', accepts: ['الحج', 'الحجاج'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'العمارة والآثار', beforeBlank: 'المادة الأساسية التي بُنيت بها قصور وأسوار الدرعية التراثية هي', afterBlank: 'النجدي.', hint: 'اللبن المصنوع من التراب والماء', answer: 'الطين', accepts: ['الطين', 'اللبن', 'طين'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'تأسيس الدرعية', beforeBlank: 'التقى مانع المريدي بابن عمه في موضع يُسمى حجر', afterBlank: 'في وسط نجد.', hint: 'الاسم التاريخي لمنطقة الرياض', answer: 'اليمامة', accepts: ['اليمامة', 'يمامة'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أحداث تاريخية', beforeBlank: 'بعد سقوط الدرعية، نجح الإمام', afterBlank: 'في تأسيس الدولة السعودية الثانية واتخذ الرياض عاصمة.', hint: 'مؤسس الدولة السعودية الثانية', answer: 'تركي بن عبدالله', accepts: ['تركي بن عبدالله', 'الامام تركي بن عبدالله', 'تركي'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أئمة الدولة', beforeBlank: 'من إنجازات الإمام محمد بن سعود أنه وحد', afterBlank: 'بعد أن كانت متفرقة تتناحر على الزعامة.', hint: 'البلدة التي يحكمها', answer: 'الدرعية', accepts: ['الدرعية', 'درعية'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'الهوية النجدية', beforeBlank: 'كانت السفن والقوافل التجارية تأتي للدرعية مما جعلها مزدهرة في المجال', afterBlank: 'والعلمي.', hint: 'عكس الكساد (التبادل التجاري)', answer: 'الاقتصادي', accepts: ['الاقتصادي', 'التجاري', 'اقتصادي'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'العمارة والآثار', beforeBlank: 'يُعد حمام', afterBlank: 'من المعالم الأثرية الشهيرة في حي الطريف بالدرعية.', hint: 'معلم مائي أثري بالطريف', answer: 'الطريف', accepts: ['الطريف', 'طريف'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أحداث تاريخية', beforeBlank: 'ساهم الإمام عبدالعزيز بن محمد في توحيد معظم أجزاء', afterBlank: 'العربية.', hint: 'شبه ____', answer: 'الجزيرة', accepts: ['الجزيرة', 'جزيرة'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'تأسيس الدرعية', beforeBlank: 'أقام مانع المريدي في الدرعية وحوّلها إلى إمارة زراعية بفضل غرس', afterBlank: 'في وادي حنيفة.', hint: 'أشهر شجرة مثمرة في نجد', answer: 'النخيل', accepts: ['النخيل', 'نخيل', 'النخل'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'رؤية المملكة', beforeBlank: 'أطلقت المملكة مشروع', afterBlank: 'لتطوير الدرعية وتحويلها إلى وجهة تراثية عالمية.', hint: '____ الدرعية', answer: 'بوابة الدرعية', accepts: ['بوابة الدرعية', 'بوابة', 'هيئة تطوير بوابة الدرعية'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أحداث تاريخية', beforeBlank: 'اعتمدت الدولة السعودية الأولى في نظامها المالي على', afterBlank: 'لتوزيع الصدقات وتغطية نفقات الدولة.', hint: 'بيت ____', answer: 'بيت المال', accepts: ['بيت المال', 'المال'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'جغرافية الدرعية', beforeBlank: 'تقع الدرعية في قلب إقليم', afterBlank: 'في وسط المملكة العربية السعودية.', hint: 'الإقليم الأوسط من السعودية', answer: 'نجد', accepts: ['نجد'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'العمارة والآثار', beforeBlank: 'كانت أسوار الدرعية مزودة بـ', afterBlank: 'للمراقبة والدفاع عن المدينة.', hint: 'جمع برج', answer: 'الأبراج', accepts: ['الابراج', 'أبراج', 'ابراج المراقبة'], basePoints: 250, duration: 30 },
+            { type: 'missing', cat: 'أئمة الدولة', beforeBlank: 'شجّع أئمة الدرعية على نسخ الكتب ونشر', afterBlank: 'بين سكان الجزيرة العربية.', hint: 'المعرفة والتعلم', answer: 'التعليم', accepts: ['التعليم', 'العلم', 'تعليم'], basePoints: 250, duration: 30 },
+
+            // ================= 3. REVERSED NAME / WORD CARDS (30 Questions | 500 pts) =================
+            { type: 'reverse', cat: 'العمارة والآثار', q: 'فك عكس اسم هذا الحي التاريخي المسجل في اليونسكو:', targetWord: 'الطريف', hint: 'حي تاريخي بالدرعية كان مقراً لحكم الأئمة', accepts: ['الطريف', 'طريف', 'حي الطريف'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'العمارة والآثار', q: 'اقرأ الحروف معكوسة واكتب اسم القصر التاريخي الشهير بالدرعية:', targetWord: 'سلوى', hint: 'أبرز قصور حي الطريف ومقر الحكم', accepts: ['سلوى', 'قصر سلوى'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تأسيس الدرعية', q: 'فك عكس اسم أول حي سكنه مانع المريدي عند قدومه للدرعية:', targetWord: 'غصيبة', hint: 'أقدم أحياء الدرعية التاريخية', accepts: ['غصيبة', 'حي غصيبة'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'جغرافية الدرعية', q: 'فك عكس اسم الوادي الذي يحتضن الدرعية:', targetWord: 'حنيفة', hint: 'وادي مشهور في قلب نجد', accepts: ['حنيفة', 'وادي حنيفة'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تاريخ السعودية', q: 'فك عكس اسم العاصمة الأولى للدولة السعودية:', targetWord: 'الدرعية', hint: 'قلب التراث والتاريخ السعودي', accepts: ['الدرعية', 'درعية'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تاريخ السعودية', q: 'فك عكس اسم المناسبة الوطنية التي تحتفي بتأسيس الدولة السعودية يوم 22 فبراير:', targetWord: 'التأسيس', hint: 'يوم ____ (22 فبراير)', accepts: ['التأسيس', 'تأسيس', 'يوم التأسيس'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'العمارة والآثار', q: 'فك عكس اسم الحي الذي كان مركزاً علمياً ودينياً في الدرعية:', targetWord: 'البجيري', hint: 'يقع مقابل حي الطريف', accepts: ['البجيري', 'بجيري', 'حي البجيري'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تأسيس الدرعية', q: 'فك عكس الاسم الأول لمؤسس إمارة الدرعية عام 850هـ:', targetWord: 'مانع', hint: '____ المريدي', accepts: ['مانع', 'مانع المريدي'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تأسيس الدرعية', q: 'فك عكس لقب عائلة مانع مؤسس الدرعية:', targetWord: 'المريدي', hint: 'مانع ____', accepts: ['المريدي', 'مريدي'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تأسيس الدرعية', q: 'فك عكس اسم الموضع الأول الذي مُنح لمانع المريدي مع غصيبة:', targetWord: 'المليبد', hint: '____ وغصيبة', accepts: ['المليبد', 'مليبد'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'العمارة والآثار', q: 'فك عكس اسم نوع الخشب النجدي المستخدم في أبواب الدرعية:', targetWord: 'الأثل', hint: 'خشب ____', accepts: ['الاثل', 'أثل'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'جغرافية الدرعية', q: 'فك عكس اسم الإقليم الذي تقع فيه الدرعية وسط الجزيرة العربية:', targetWord: 'نجد', hint: 'إقليم وسط المملكة', accepts: ['نجد'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تاريخ السعودية', q: 'فك عكس اسم العشيرة التي نُسبت إليها الدرعية:', targetWord: 'الدروع', hint: 'عشيرة من بني حنيفة', accepts: ['الدروع', 'دروع'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'العمارة والآثار', q: 'فك عكس اسم المادة الأساسية لبناء قصور الدرعية القديمة:', targetWord: 'الطين', hint: 'اللبن المصنوع من التراب والماء', accepts: ['الطين', 'طين'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'أئمة الدولة', q: 'فك عكس اسم الإمام الذي أُطلق عليه "كبير أئمة الدولة الأولى":', targetWord: 'عبدالعزيز', hint: 'الإمام ____ بن محمد', accepts: ['عبدالعزيز', 'عبد العزيز'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'أئمة الدولة', q: 'فك عكس الاسم الأول للإمام الملقب بسعود الكبير:', targetWord: 'سعود', hint: 'الإمام ____ بن عبدالعزيز', accepts: ['سعود'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'معارك الدفاع', q: 'فك عكس الاسم الأول لآخر أئمة الدولة السعودية الأولى:', targetWord: 'عبدالله', hint: 'الإمام ____ بن سعود', accepts: ['عبدالله', 'عبد الله'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'أحداث تاريخية', q: 'فك عكس اسم مؤسس الدولة السعودية الثانية:', targetWord: 'تركي', hint: 'الإمام ____ بن عبدالله', accepts: ['تركي'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تأسيس الدرعية', q: 'فك عكس الاسم التاريخي القديم لمنطقة الرياض الذي التقى فيه مانع بابن عمه:', targetWord: 'اليمامة', hint: 'حجر ____', accepts: ['اليمامة', 'يمامة'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'أئمة الدولة', q: 'فك عكس الاسم الأول لمؤسس الدولة السعودية الأولى عام 1139هـ:', targetWord: 'محمد', hint: 'الإمام ____ بن سعود', accepts: ['محمد'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تأسيس الدرعية', q: 'فك عكس اسم الشجرة المثمرة التي اشتهرت بها مزارع الدرعية:', targetWord: 'النخيل', hint: 'تُثمر التمر في وادي حنيفة', accepts: ['النخيل', 'نخيل'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'معارك الدفاع', q: 'فك عكس الاسم الأول لقائد الحملة التي حاصرت الدرعية عام 1233هـ:', targetWord: 'إبراهيم', hint: '____ باشا', accepts: ['ابراهيم', 'إبراهيم'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'رؤية المملكة', q: 'فك عكس اسم المنظمة العالمية التي أدرجت حي الطريف في التراث العالمي:', targetWord: 'اليونسكو', hint: 'منظمة دولية للتراث والثقافة', accepts: ['اليونسكو', 'يونسكو'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'الهوية النجدية', q: 'فك عكس اسم المدينة التي أصبحت عاصمة بعد الدرعية في الدولة الثانية:', targetWord: 'الرياض', hint: 'عاصمة المملكة حالياً', accepts: ['الرياض', 'رياض'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'العمارة والآثار', q: 'فك عكس اسم أحد أحياء الدرعية القديمة:', targetWord: 'سمحان', hint: 'حي ____ التراثي بالدرعية', accepts: ['سمحان', 'حي سمحان'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'أحداث تاريخية', q: 'فك عكس اسم الموضع الذي وقعت فيه معركة الرقية و____:', targetWord: 'العدوة', hint: 'الرقية و____', accepts: ['العدوة', 'عدوة'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'العمارة والآثار', q: 'فك عكس اسم البناء الدفاعي الدائري في أسوار الدرعية:', targetWord: 'البرج', hint: 'مفرد أبراج المراقبة', accepts: ['البرج', 'برج'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'تاريخ السعودية', q: 'فك عكس اسم القوة والشجاعة التي اشتهر بها فرسان الدرعية:', targetWord: 'البسالة', hint: 'الشجاعة في الدفاع', accepts: ['البسالة', 'بسالة'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'أحداث تاريخية', q: 'فك عكس اسم المنطقة الشرقية التي قدم منها مانع المريدي (بالقرب من القطيف):', targetWord: 'الدرعية', hint: 'نفس اسم الإمارة الجديدة', accepts: ['الدرعية', 'درعية'], basePoints: 500, duration: 35 },
+            { type: 'reverse', cat: 'رؤية المملكة', q: 'فك عكس اسم المشروع الوطني لتطوير الدرعية (____ الدرعية):', targetWord: 'بوابة', hint: '____ الدرعية', accepts: ['بوابة', 'بوابة الدرعية'], basePoints: 500, duration: 35 }
+        ];
+
+        /* =========================================================================
+           2. GLOBAL STATE
+           ========================================================================= */
+        let broadcastChannel = null;
+        let peer = null;
+        let peerConnectionsMap = {};
+        let hostPeerConn = null;
+
+        let currentRole = 'select';
+        let gamePin = '';
+        let roundNumber = 0;
+        let usedCardIndices = new Set();
+        let currentCardIndex = 0;
+        let currentCard = null;
+
+        let timerInterval = null;
+        let voteTimerInterval = null;
+        let timerSeconds = 25;
+        let currentSpeedPoints = 125;
+        let questionStartTime = 0;
+
+        let availableTeams = [];
+        let selectedTeamForPlayer = "";
+        let connectedPlayersMap = {};
+
+        // Voting & Round Answer Tracking
+        let roundVotesMap = {}; // playerId -> 'speed' | 'missing' | 'reverse'
+        let roundSubmissionsMap = {}; // playerId -> { correct: bool, points: number, optionIndex?: number, textAnswer?: string, timedOut?: bool }
+
+        let myPlayerInfo = {
+            id: '', name: '', team: '', score: 0,
+            hasVotedCurrent: false, myVoteType: null,
+            hasAnsweredCurrent: false, lastChosenOption: null, lastTextAnswer: ''
+        };
+
+        let audioCtx = null;
+        let isSoundMuted = false;
+
+        function safeStorageSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const styles = {
+                info: 'bg-najd-surface border-najd-gold text-najd-sand',
+                error: 'bg-red-950/95 border-red-500 text-red-800',
+                success: 'bg-emerald-950/95 border-emerald-400 text-emerald-800'
+            };
+            toast.className = `animate-pop-in pointer-events-auto px-4 py-3 rounded-xl border-2 shadow-2xl text-xs font-bold flex items-center gap-2 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-red-600' : type === 'success' ? 'fa-circle-check text-emerald-700' : 'fa-circle-info text-najd-gold'}"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        function normalizeArabicText(str) {
+            if (!str) return '';
+            return str.toString().trim()
+                .replace(/[\u064B-\u065F\u0670]/g, '')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/\s+/g, ' ')
+                .toLowerCase();
+        }
+
+        function getReversedLettersArray(str) { return Array.from(str).reverse(); }
+
+        function checkCardTextAnswer(card, userText) {
+            const normInput = normalizeArabicText(userText);
+            if (!normInput) return false;
+            const acceptedList = card.accepts || [card.answer || card.targetWord];
+            return acceptedList.some(ans => normalizeArabicText(ans) === normInput);
+        }
+
+        function animateNumericCounter(element, start, end, duration = 900, suffix = "") {
+            if (!element) return;
+            if (start === end) { element.innerText = end + suffix; return; }
+            const startTime = performance.now();
+            function step(currentTime) {
+                const progress = Math.min((currentTime - startTime) / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 4);
+                element.innerText = Math.floor(start + (end - start) * ease) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+                else element.innerText = end + suffix;
+            }
+            requestAnimationFrame(step);
+        }
+
+        /* =========================================================================
+           3. INIT & SYNC
+           ========================================================================= */
+        // Interactive Golden Ribbon Parallax & Cursor Glow
+        document.addEventListener('mousemove', (e) => {
+            const svg = document.getElementById('goldenRibbonSvg');
+            const glow = document.getElementById('goldenCursorGlow');
+            if (glow) {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            }
+            if (svg) {
+                const dx = (e.clientX / window.innerWidth - 0.5) * 28;
+                const dy = (e.clientY / window.innerHeight - 0.5) * 20;
+                svg.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initBroadcastChannel();
+            const urlParams = new URLSearchParams(window.location.search);
+            const roleParam = urlParams.get('mode') || urlParams.get('role');
+            const pinParam = urlParams.get('pin');
+            if (pinParam) document.getElementById('inputPin').value = pinParam;
+
+            if (roleParam === 'player' || pinParam) {
+                document.getElementById('switchRoleBtn').classList.add('hidden');
+                initPlayerMode();
+            } else if (roleParam === 'host') {
+                initHostMode();
+            } else {
+                showSection('roleSelectSection');
+            }
+        });
+
+        function initBroadcastChannel() {
+            if ('BroadcastChannel' in window) {
+                broadcastChannel = new BroadcastChannel(LOCAL_CHANNEL_NAME);
+                broadcastChannel.onmessage = (event) => handleIncomingMessage(event.data);
+            }
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'diriyah_green_sync_msg' && e.newValue) {
+                    try { handleIncomingMessage(JSON.parse(e.newValue)); } catch (err) {}
+                }
+            });
+        }
+
+        function sendMessage(data) {
+            if (currentRole === 'host') {
+                Object.values(peerConnectionsMap).forEach(conn => { if (conn && conn.open) conn.send(data); });
+            } else if (currentRole === 'player' && hostPeerConn && hostPeerConn.open) {
+                hostPeerConn.send(data);
+            }
+            if (broadcastChannel) { try { broadcastChannel.postMessage(data); } catch (e) {} }
+            safeStorageSet('diriyah_green_sync_msg', JSON.stringify({ ...data, _ts: Date.now() }));
+        }
+
+        /* =========================================================================
+           4. AUDIO
+           ========================================================================= */
+        function initAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function toggleAudio() {
+            isSoundMuted = !isSoundMuted;
+            document.getElementById('soundIcon').className = isSoundMuted ? 'fa-solid fa-volume-xmark text-red-300' : 'fa-solid fa-volume-high text-white';
+            if (!isSoundMuted) playBeep(600, 0.1);
+        }
+        function playBeep(freq = 440, duration = 0.1, type = 'sine') {
+            if (isSoundMuted) return;
+            initAudio();
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+        function playFanfareSound() { [261.63, 329.63, 392.00, 523.25, 659.25].forEach((f, i) => setTimeout(() => playBeep(f, 0.22, 'triangle'), i * 95)); }
+        function playCorrectSound() { playBeep(523.25, 0.12, 'sine'); setTimeout(() => playBeep(659.25, 0.25, 'sine'), 120); }
+        function playWrongSound() { playBeep(220, 0.2, 'sawtooth'); setTimeout(() => playBeep(180, 0.3, 'sawtooth'), 180); }
+
+        /* =========================================================================
+           5. VIEW & MODALS
+           ========================================================================= */
+        function showSection(sectionId) {
+            ['roleSelectSection','hostLobbySection','playerJoinSection','playerTeamSelectSection','hostVoteSection','playerVoteSection','hostQuestionSection','playerAnswerSection','leaderboardSection','finalVictorySection']
+                .forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.remove('hidden', 'animate-fade-in-up');
+                void target.offsetWidth;
+                target.classList.add('animate-fade-in-up');
+            }
+        }
+        function switchRoleModal() { document.getElementById('roleModal').classList.remove('hidden'); }
+        function closeRoleModal() { document.getElementById('roleModal').classList.add('hidden'); }
+        function confirmSwitchRole() {
+            closeRoleModal();
+            clearInterval(timerInterval); clearInterval(voteTimerInterval);
+            currentRole = 'select';
+            document.getElementById('roleBadge').classList.add('hidden');
+            try { window.history.pushState({}, document.title, window.location.pathname); } catch (e) {}
+            showSection('roleSelectSection');
+        }
+        function getGitHubCleanJoinUrl() { return `${window.location.origin + window.location.pathname}?mode=player&pin=${gamePin}`; }
+        function openQrModal() {
+            document.getElementById('modalPinDisplay').innerText = gamePin;
+            const c = document.getElementById('modalQrCanvas'); c.innerHTML = '';
+            new QRCode(c, { text: getGitHubCleanJoinUrl(), width: 240, height: 240, colorDark: "#040D07", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+            document.getElementById('qrModal').classList.remove('hidden');
+        }
+        function closeQrModal() { document.getElementById('qrModal').classList.add('hidden'); }
+
+        /* =========================================================================
+           6. HOST LOBBY & VOTING PHASE
+           ========================================================================= */
+        function initHostMode() {
+            initAudio();
+            currentRole = 'host';
+            document.getElementById('roleBadge').classList.remove('hidden');
+            document.getElementById('roleText').innerText = 'شاشة العرض (Host)';
+
+            gamePin = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById('hostPinDisplay').innerText = gamePin;
+
+            if (peer) peer.destroy();
+            try {
+                peer = new Peer(`diriyah_quiz_${gamePin}`, {
+                    debug: 1,
+                    config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] }
+                });
+                peer.on('open', () => {
+                    document.getElementById('networkStatusText').innerHTML = `<i class="fa-solid fa-signal text-emerald-700"></i> متصل - جاهز للانضمام عبر GitHub Pages`;
+                });
+                peer.on('connection', (conn) => {
+                    peerConnectionsMap[conn.peer] = conn;
+                    conn.on('data', (d) => handleIncomingMessage(d));
+                    conn.on('close', () => delete peerConnectionsMap[conn.peer]);
+                });
+                peer.on('error', () => {
+                    document.getElementById('networkStatusText').innerText = "وضع المزامنة المحلية السريعة (GitHub Compatible)";
+                });
+            } catch (e) {}
+
+            const qrContainer = document.getElementById('qrcodeCanvas');
+            qrContainer.innerHTML = '';
+            new QRCode(qrContainer, { text: getGitHubCleanJoinUrl(), width: 130, height: 130, colorDark: "#040D07", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+
+            connectedPlayersMap = {};
+            usedCardIndices = new Set();
+            roundNumber = 0;
+            updateHostLobbyUI();
+            showSection('hostLobbySection');
+        }
+
+        function updateHostLobbyUI() {
+            const playersList = Object.values(connectedPlayersMap);
+            document.getElementById('connectedCount').innerText = playersList.length;
+            document.getElementById('playersCountBadge').innerText = `${playersList.length} فرسان`;
+
+            const playersListEl = document.getElementById('lobbyPlayersList');
+            playersListEl.innerHTML = playersList.length === 0
+                ? `<div class="col-span-full flex flex-col items-center justify-center py-6 text-najd-muted/60"><i class="fa-solid fa-spinner fa-spin text-xl text-najd-gold mb-1"></i><p class="text-xs">بانتظار انضمام اللاعبين...</p></div>`
+                : playersList.map(p => `
+                    <div class="animate-pop-in bg-najd-bg border border-najd-gold/40 p-2.5 rounded-xl flex items-center justify-between">
+                        <span class="font-bold text-xs text-najd-sand truncate"><i class="fa-solid fa-user-shield text-emerald-700 me-1"></i>${p.name}</span>
+                        <span class="text-[10px] bg-najd-gold/20 text-najd-gold px-2 py-0.5 rounded font-bold">${p.team}</span>
+                    </div>`).join('');
+
+            const activeTeams = Array.from(new Set([...availableTeams, ...playersList.map(p => p.team)]));
+            document.getElementById('teamsCountBadge').innerText = `${activeTeams.length} فرق`;
+            const teamsEl = document.getElementById('lobbyTeamsGrid');
+            teamsEl.innerHTML = activeTeams.length === 0
+                ? `<div class="col-span-full flex flex-col items-center justify-center py-6 text-najd-muted/60"><p class="text-xs">لم تُنشأ فرق بعد...</p></div>`
+                : activeTeams.map(t => `
+                    <div class="animate-pop-in bg-najd-bg border border-najd-light p-2.5 rounded-xl flex items-center justify-between">
+                        <span class="font-bold text-xs text-najd-sand truncate"><i class="fa-solid fa-shield-halved text-najd-gold me-1"></i>${t}</span>
+                        <span class="text-[10px] bg-najd-light px-2 py-0.5 rounded font-bold">${playersList.filter(p => p.team === t).length} أعضاء</span>
+                    </div>`).join('');
+        }
+
+        function getRemainingCardsByType(type) {
+            return QUIZ_CARDS.map((c, idx) => ({ c, idx })).filter(item => item.c.type === type && !usedCardIndices.has(item.idx));
+        }
+
+        function startHostVotingPhase() {
+            if (Object.keys(connectedPlayersMap).length === 0) {
+                connectedPlayersMap['demo_1'] = { id: 'demo_1', name: 'فارس الدرعية (تجريبي)', team: 'فرسان الطريف', score: 0, prevScore: 0 };
+            }
+            const remSpeed = getRemainingCardsByType('speed').length;
+            const remMissing = getRemainingCardsByType('missing').length;
+            const remReverse = getRemainingCardsByType('reverse').length;
+            if (remSpeed + remMissing + remReverse === 0) {
+                renderFinalVictoryView();
+                return;
+            }
+
+            roundNumber++;
+            roundVotesMap = {};
+            document.getElementById('hostVoteRoundBadge').innerText = `الجولة ${roundNumber}`;
+            document.getElementById('remCount-speed').innerText = remSpeed;
+            document.getElementById('remCount-missing').innerText = remMissing;
+            document.getElementById('remCount-reverse').innerText = remReverse;
+
+            updateHostVoteUI();
+            showSection('hostVoteSection');
+
+            sendMessage({
+                type: 'START_VOTING',
+                roundNumber: roundNumber,
+                remaining: { speed: remSpeed, missing: remMissing, reverse: remReverse }
+            });
+
+            clearInterval(voteTimerInterval);
+            let voteSec = 15;
+            document.getElementById('hostVoteTimer').innerText = voteSec;
+            voteTimerInterval = setInterval(() => {
+                voteSec--;
+                document.getElementById('hostVoteTimer').innerText = Math.max(0, voteSec);
+                if (voteSec <= 0) {
+                    clearInterval(voteTimerInterval);
+                    finalizeVotingAndDrawCard();
+                }
+            }, 1000);
+            playBeep(520, 0.15);
+        }
+
+        function updateHostVoteUI() {
+            const counts = { speed: 0, missing: 0, reverse: 0 };
+            Object.values(roundVotesMap).forEach(t => { if (counts[t] !== undefined) counts[t]++; });
+            const total = counts.speed + counts.missing + counts.reverse;
+            document.getElementById('totalVotesCount').innerText = total;
+
+            ['speed', 'missing', 'reverse'].forEach(type => {
+                document.getElementById(`voteCount-${type}`).innerText = counts[type];
+                const pct = total > 0 ? Math.round((counts[type] / total) * 100) : 0;
+                document.getElementById(`voteBar-${type}`).style.width = `${pct}%`;
+            });
+        }
+
+        function finalizeVotingAndDrawCard() {
+            clearInterval(voteTimerInterval);
+            const counts = { speed: 0, missing: 0, reverse: 0 };
+            Object.values(roundVotesMap).forEach(t => { if (counts[t] !== undefined) counts[t]++; });
+
+            const availableTypes = ['speed', 'missing', 'reverse'].filter(t => getRemainingCardsByType(t).length > 0);
+            if (availableTypes.length === 0) {
+                renderFinalVictoryView();
+                return;
+            }
+
+            // Pick highest voted available type
+            let winningType = availableTypes[0];
+            let maxVotes = -1;
+            availableTypes.forEach(t => {
+                if (counts[t] > maxVotes) {
+                    maxVotes = counts[t];
+                    winningType = t;
+                }
+            });
+
+            const pool = getRemainingCardsByType(winningType);
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
+            currentCardIndex = chosen.idx;
+            currentCard = chosen.c;
+            usedCardIndices.add(currentCardIndex);
+
+            roundSubmissionsMap = {};
+            broadcastCardToPlayers(winningType, maxVotes);
+            renderHostCardScreen(winningType, maxVotes);
+        }
+
+        /* =========================================================================
+           7. HOST CARD PLAY & LIVE TIMER
+           ========================================================================= */
+        function getCardVisualMeta(type) {
+            if (type === 'speed') return {
+                cardClass: 'deck-card-speed', badgeClass: 'bg-emerald-500/20 text-emerald-700 border-emerald-400/60',
+                icon: 'fa-bolt', title: 'بطاقة تحدي السرعة',
+                ruleHint: 'تبدأ من 125 نقطة وتقل 5 نقاط كل ثانية (0 = فشل)',
+                pointsBadgeBorder: 'border-emerald-400', pointsColor: 'text-emerald-700', pointsLabel: 'عداد السرعة'
+            };
+            if (type === 'missing') return {
+                cardClass: 'deck-card-missing', badgeClass: 'bg-amber-500/20 text-amber-700 border-amber-400/60',
+                icon: 'fa-puzzle-piece', title: 'بطاقة إكمال الكلمة / الاسم الناقص',
+                ruleHint: 'أكمل الفراغ لتحصد 250 نقطة',
+                pointsBadgeBorder: 'border-amber-400', pointsColor: 'text-amber-600', pointsLabel: 'قيمة البطاقة'
+            };
+            return {
+                cardClass: 'deck-card-reverse', badgeClass: 'bg-purple-500/20 text-purple-700 border-purple-400/60',
+                icon: 'fa-shuffle', title: 'بطاقة الاسم / الكلمة المعكوسة',
+                ruleHint: 'فك عكس الكلمة لتحصد 500 نقطة',
+                pointsBadgeBorder: 'border-purple-400', pointsColor: 'text-purple-700', pointsLabel: 'قيمة البطاقة'
+            };
+        }
+
+        function renderHostCardScreen(winningType, voteCount) {
+            showSection('hostQuestionSection');
+            const card = currentCard;
+            const meta = getCardVisualMeta(card.type);
+
+            Object.values(connectedPlayersMap).forEach(p => { p.prevScore = p.score || 0; });
+
+            document.getElementById('questionNumBadge').innerText = `الجولة ${roundNumber}`;
+            document.getElementById('questionCategoryBadge').innerText = card.cat;
+            document.getElementById('hostWinningVoteBadge').innerText = voteCount > 0 ? `اختيار الأغلبية (${voteCount} صوت)` : 'سحب تلقائي';
+            document.getElementById('hostCardRuleHint').innerText = meta.ruleHint;
+
+            const cardEl = document.getElementById('hostPlayingCard');
+            cardEl.className = `deck-card ${meta.cardClass} animate-card-draw rounded-3xl p-6 sm:p-10 pt-16 sm:pt-14 text-center relative overflow-hidden`;
+
+            const typeBadge = document.getElementById('hostCardTypeBadge');
+            typeBadge.className = `absolute top-5 right-5 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border shadow-lg ${meta.badgeClass}`;
+            typeBadge.innerHTML = `<i class="fa-solid ${meta.icon}"></i><span>${meta.title}</span>`;
+
+            const ptsBadge = document.getElementById('hostTopLeftPointsBadge');
+            ptsBadge.className = `absolute top-5 left-5 z-20 flex flex-col items-center justify-center px-4 py-2 rounded-2xl border-2 shadow-2xl transition-all bg-najd-bg/95 ${meta.pointsBadgeBorder}`;
+            document.getElementById('hostPointsLabel').innerText = meta.pointsLabel;
+
+            const ptsVal = document.getElementById('hostLivePointsValue');
+            ptsVal.className = `text-2xl sm:text-3xl font-black font-mono leading-none ${meta.pointsColor}`;
+            ptsVal.innerText = card.basePoints;
+
+            document.getElementById('hostSpeedFailBanner').classList.add('hidden');
+            const qTextEl = document.getElementById('hostQuestionText');
+            const interactiveArea = document.getElementById('hostCardInteractiveArea');
+
+            if (card.type === 'speed') {
+                qTextEl.innerHTML = card.q;
+                const colors = ['border-blue-500/50', 'border-amber-500/50', 'border-emerald-500/50', 'border-purple-500/50'];
+                const icons = ['أ', 'ب', 'ج', 'د'];
+                interactiveArea.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${card.options.map((opt, idx) => `
+                            <div class="btn-option ${colors[idx]} p-4 rounded-xl flex items-center gap-3 text-right">
+                                <span class="w-8 h-8 rounded-lg bg-najd-gold/20 text-najd-gold font-bold flex items-center justify-center text-sm border border-najd-gold/40">${icons[idx]}</span>
+                                <span class="text-sm sm:text-base font-semibold text-najd-sand">${opt}</span>
+                            </div>`).join('')}
+                    </div>`;
+            } else if (card.type === 'missing') {
+                qTextEl.innerHTML = `
+                    <div class="leading-loose">
+                        <span>${card.beforeBlank}</span>
+                        <span class="inline-block mx-2 px-5 py-1 rounded-xl border-2 border-dashed border-amber-400 bg-amber-500/15 text-amber-700 font-cairo text-xl sm:text-2xl font-black">؟؟؟؟؟؟</span>
+                        <span>${card.afterBlank}</span>
+                    </div>`;
+                interactiveArea.innerHTML = `<div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-najd-bg/80 border border-amber-400/40 text-amber-800 text-xs sm:text-sm"><i class="fa-solid fa-lightbulb text-amber-600"></i><span>تلميح: ${card.hint}</span></div>`;
+            } else {
+                const tiles = getReversedLettersArray(card.targetWord);
+                qTextEl.innerHTML = card.q;
+                interactiveArea.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-3" dir="rtl">
+                            ${tiles.map(ch => `<div class="w-11 h-12 sm:w-14 sm:h-16 rounded-xl bg-gradient-to-b from-purple-50 to-white border-2 border-purple-400 flex items-center justify-center text-2xl sm:text-3xl font-black text-najd-gold shadow-lg">${ch === ' ' ? '␣' : ch}</div>`).join('')}
+                        </div>
+                        <div class="text-xs sm:text-sm text-purple-800 bg-najd-bg/80 border border-purple-400/40 px-4 py-2 rounded-xl inline-flex items-center gap-2"><i class="fa-solid fa-compass text-purple-700"></i><span>تلميح: ${card.hint}</span></div>
+                    </div>`;
+            }
+
+            document.getElementById('answersSubmittedCount').innerText = '0';
+            startCardTimer(card);
+        }
+
+        function startCardTimer(card) {
+            clearInterval(timerInterval);
+            timerSeconds = card.duration;
+            currentSpeedPoints = card.basePoints;
+            questionStartTime = Date.now();
+            document.getElementById('timerText').innerText = timerSeconds;
+
+            const hostPtsBadge = document.getElementById('hostTopLeftPointsBadge');
+            const hostPtsVal = document.getElementById('hostLivePointsValue');
+
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                document.getElementById('timerText').innerText = Math.max(0, timerSeconds);
+
+                if (card.type === 'speed') {
+                    currentSpeedPoints = Math.max(0, currentSpeedPoints - card.decayPerSec);
+                    hostPtsVal.innerText = currentSpeedPoints;
+
+                    if (currentSpeedPoints <= 35 && currentSpeedPoints > 0) {
+                        hostPtsBadge.classList.remove('border-emerald-400');
+                        hostPtsBadge.classList.add('border-red-500', 'danger-pulse');
+                        hostPtsVal.classList.remove('text-emerald-700');
+                        hostPtsVal.classList.add('text-red-600');
+                    }
+
+                    if (currentSpeedPoints <= 0) {
+                        clearInterval(timerInterval);
+                        hostPtsBadge.classList.remove('danger-pulse');
+                        document.getElementById('hostSpeedFailBanner').classList.remove('hidden');
+                        playWrongSound();
+                        sendMessage({ type: 'SPEED_POINTS_EXPIRED', cardIndex: currentCardIndex });
+                        setTimeout(() => finishQuestionRound(), 1600);
+                        return;
+                    }
+                }
+
+                if (timerSeconds <= 5 && timerSeconds > 0) playBeep(880, 0.08);
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuestionRound();
+                }
+            }, 1000);
+        }
+
+        function skipQuestionTimer() {
+            clearInterval(timerInterval);
+            finishQuestionRound();
+        }
+
+        function finishQuestionRound() {
+            const card = currentCard;
+            sendMessage({
+                type: 'QUESTION_ENDED',
+                cardIndex: currentCardIndex,
+                cardType: card.type,
+                correctOption: card.correct ?? null,
+                correctText: card.answer || card.targetWord || (card.options ? card.options[card.correct] : '')
+            });
+            setTimeout(() => renderRoundStatsAndRankings(), 800);
+        }
+
+        /* =========================================================================
+           8. POST-ANSWER STATS (CORRECT + OTHER ANSWERS) & RANKINGS
+           ========================================================================= */
+        function renderRoundStatsAndRankings() {
+            showSection('leaderboardSection');
+            playFanfareSound();
+
+            const card = currentCard;
+            const allPlayers = Object.values(connectedPlayersMap);
+            const totalPlayers = allPlayers.length;
+
+            let correctCount = 0;
+            let wrongCount = 0;
+            let timeoutCount = 0;
+
+            allPlayers.forEach(p => {
+                const sub = roundSubmissionsMap[p.id];
+                if (!sub) timeoutCount++;
+                else if (sub.correct) correctCount++;
+                else wrongCount++;
+            });
+
+            document.getElementById('roundSummaryCounts').innerText =
+                `إجمالي اللاعبين: ${totalPlayers} • صحيحة: ${correctCount} • أخرى/خاطئة: ${wrongCount} • لم يجب: ${timeoutCount}`;
+
+            const correctText = card.type === 'speed' ? card.options[card.correct] : (card.answer || card.targetWord);
+            document.getElementById('roundCorrectAnswerText').innerText = correctText;
+            document.getElementById('roundCorrectPlayersCount').innerText = `${correctCount} لاعب أجاب بشكل صحيح`;
+
+            const distGrid = document.getElementById('answerDistributionGrid');
+
+            if (card.type === 'speed') {
+                const optionCounts = [0, 0, 0, 0];
+                Object.values(roundSubmissionsMap).forEach(sub => {
+                    if (sub.optionIndex !== undefined && optionCounts[sub.optionIndex] !== undefined) {
+                        optionCounts[sub.optionIndex]++;
+                    }
+                });
+                const icons = ['أ', 'ب', 'ج', 'د'];
+                distGrid.innerHTML = card.options.map((opt, idx) => {
+                    const cnt = optionCounts[idx];
+                    const pct = totalPlayers > 0 ? Math.round((cnt / totalPlayers) * 100) : 0;
+                    const isCorr = idx === card.correct;
+                    return `
+                        <div class="animate-fade-in-up bg-najd-bg/90 p-3 rounded-xl border ${isCorr ? 'border-emerald-400' : 'border-najd-light/60'}">
+                            <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                                <span class="${isCorr ? 'text-emerald-700' : 'text-najd-sand'}">
+                                    [${icons[idx]}] ${opt} ${isCorr ? '✓ (الإجابة الصحيحة)' : ''}
+                                </span>
+                                <span class="font-mono ${isCorr ? 'text-emerald-700' : 'text-najd-muted'}">${cnt} لاعب (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-najd-surface rounded-full overflow-hidden">
+                                <div class="h-full ${isCorr ? 'bg-emerald-400' : 'bg-amber-500/70'} transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                        </div>`;
+                }).join('') + (timeoutCount > 0 ? `
+                    <div class="text-xs text-red-700 bg-red-50 border border-red-500/40 px-3 py-2 rounded-lg font-bold">
+                        <i class="fa-solid fa-clock me-1"></i> لم يجب قبل نفاد النقاط (فشل): ${timeoutCount} لاعب
+                    </div>` : '');
+            } else {
+                // Group text answers by normalized text
+                const wrongAnswersCounts = {};
+                Object.values(roundSubmissionsMap).forEach(sub => {
+                    if (!sub.correct && sub.textAnswer) {
+                        const label = sub.textAnswer.trim();
+                        wrongAnswersCounts[label] = (wrongAnswersCounts[label] || 0) + 1;
+                    }
+                });
+                const wrongEntries = Object.entries(wrongAnswersCounts);
+
+                distGrid.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                        <div class="bg-emerald-50 border border-emerald-500/50 rounded-xl p-3">
+                            <div class="text-2xl font-black font-mono text-emerald-700">${correctCount}</div>
+                            <div class="text-xs text-emerald-800 font-bold">أجابوا الإجابة الصحيحة</div>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-500/50 rounded-xl p-3">
+                            <div class="text-2xl font-black font-mono text-amber-600">${wrongCount}</div>
+                            <div class="text-xs text-amber-800 font-bold">أجابوا إجابات أخرى</div>
+                        </div>
+                        <div class="bg-red-50 border border-red-500/50 rounded-xl p-3">
+                            <div class="text-2xl font-black font-mono text-red-600">${timeoutCount}</div>
+                            <div class="text-xs text-red-800 font-bold">لم يرسلوا إجابة</div>
+                        </div>
+                    </div>
+                    ${wrongEntries.length > 0 ? `
+                        <div class="bg-najd-bg/80 p-3 rounded-xl border border-najd-light/60">
+                            <div class="text-xs font-bold text-najd-muted mb-2">الإجابات الأخرى التي كتبها اللاعبون:</div>
+                            <div class="flex flex-wrap gap-2">
+                                ${wrongEntries.map(([txt, c]) => `<span class="text-xs bg-najd-surface border border-amber-500/40 text-amber-800 px-2.5 py-1 rounded-lg">${txt} <b class="text-amber-600 font-mono">(${c})</b></span>`).join('')}
+                            </div>
+                        </div>` : ''}
+                `;
+            }
+
+            // Individual & Team Rankings
+            const playersContainer = document.getElementById('playersLeaderboardList');
+            const sortedPlayers = [...allPlayers].sort((a, b) => (b.score || 0) - (a.score || 0));
+            playersContainer.innerHTML = sortedPlayers.map((p, rank) => {
+                const sub = roundSubmissionsMap[p.id];
+                const gain = sub ? sub.points : 0;
+                const badgeColor = rank === 0 ? 'bg-amber-400 text-black' : rank === 1 ? 'bg-gray-300 text-black' : rank === 2 ? 'bg-amber-700 text-white' : 'bg-najd-light text-najd-sand';
+                return `
+                    <div class="leaderboard-item animate-fade-in-up bg-najd-bg p-3 rounded-xl flex items-center justify-between border ${rank < 3 ? 'border-najd-gold' : 'border-najd-light/50'}">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-full ${badgeColor} font-black text-xs flex items-center justify-center">${rank + 1}</span>
+                            <div>
+                                <div class="font-bold text-xs sm:text-sm text-najd-sand flex items-center gap-2">
+                                    <span>${p.name}</span>
+                                    ${sub && sub.correct ? '<i class="fa-solid fa-circle-check text-emerald-700 text-xs"></i>' : '<i class="fa-solid fa-circle-xmark text-red-600 text-xs"></i>'}
+                                    ${gain > 0 ? `<span class="text-[10px] bg-emerald-500/20 text-emerald-700 px-1.5 py-0.5 rounded font-mono">+${gain}</span>` : ''}
+                                </div>
+                                <div class="text-[11px] text-emerald-700 font-semibold">${p.team}</div>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <span id="player-score-counter-${p.id}" class="text-lg font-extrabold text-emerald-700 font-mono">${p.prevScore || 0}</span>
+                            <span class="text-[10px] text-najd-muted block">نقطة</span>
+                        </div>
+                    </div>`;
+            }).join('');
+            sortedPlayers.forEach(p => animateNumericCounter(document.getElementById(`player-score-counter-${p.id}`), p.prevScore || 0, p.score || 0, 900));
+
+            const teamTotals = {};
+            allPlayers.forEach(p => { teamTotals[p.team] = (teamTotals[p.team] || 0) + (p.score || 0); });
+            const sortedTeams = Object.entries(teamTotals).sort((a, b) => b[1] - a[1]);
+            document.getElementById('teamsLeaderboardList').innerHTML = sortedTeams.map(([team, pts], idx) => `
+                <div class="bg-najd-bg border border-najd-gold/40 p-3 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-najd-gold text-najd-bg font-black text-xs flex items-center justify-center">#${idx + 1}</span>
+                        <span class="font-bold text-sm text-najd-sand">${team}</span>
+                    </div>
+                    <span class="text-lg font-extrabold text-najd-gold font-mono">${pts} ن</span>
+                </div>`).join('');
+
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            const remainingTotal = QUIZ_CARDS.length - usedCardIndices.size;
+            nextBtn.innerHTML = remainingTotal > 0
+                ? `<span>تصويت الجولة التالية (متبقي ${remainingTotal} بطاقة)</span> <i class="fa-solid fa-check-to-slot"></i>`
+                : `<span>عرض التتويج النهائي</span> <i class="fa-solid fa-trophy"></i>`;
+        }
+
+        function nextRoundOrFinish() {
+            if (usedCardIndices.size >= QUIZ_CARDS.length) renderFinalVictoryView();
+            else startHostVotingPhase();
+        }
+
+        function renderFinalVictoryView() {
+            clearInterval(timerInterval); clearInterval(voteTimerInterval);
+            showSection('finalVictorySection');
+            playFanfareSound();
+            if (typeof confetti === 'function') confetti({ particleCount: 140, spread: 90, origin: { y: 0.5 } });
+
+            const allPlayers = Object.values(connectedPlayersMap);
+            const sorted = [...allPlayers].sort((a, b) => (b.score || 0) - (a.score || 0));
+
+            if (sorted[0]) { document.getElementById('podium1Name').innerText = sorted[0].name; document.getElementById('podium1Team').innerText = sorted[0].team; animateNumericCounter(document.getElementById('podium1Score'), 0, sorted[0].score, 1200, ' ن'); }
+            if (sorted[1]) { document.getElementById('podium2Name').innerText = sorted[1].name; document.getElementById('podium2Team').innerText = sorted[1].team; animateNumericCounter(document.getElementById('podium2Score'), 0, sorted[1].score, 1000, ' ن'); }
+            if (sorted[2]) { document.getElementById('podium3Name').innerText = sorted[2].name; document.getElementById('podium3Team').innerText = sorted[2].team; animateNumericCounter(document.getElementById('podium3Score'), 0, sorted[2].score, 900, ' ن'); }
+
+            document.getElementById('finalPlayersList').innerHTML = sorted.map((p, idx) => `
+                <div class="bg-najd-surface p-2.5 rounded-lg border border-najd-light/40 flex justify-between items-center text-xs">
+                    <div><span class="font-bold text-najd-gold me-1">#${idx + 1}</span> <span class="font-bold text-najd-sand">${p.name}</span> <span class="text-emerald-700">(${p.team})</span></div>
+                    <span class="font-mono font-bold text-emerald-700">${p.score} ن</span>
+                </div>`).join('');
+
+            const teamTotals = {};
+            allPlayers.forEach(p => { teamTotals[p.team] = (teamTotals[p.team] || 0) + (p.score || 0); });
+            const sortedTeams = Object.entries(teamTotals).sort((a, b) => b[1] - a[1]);
+            document.getElementById('finalTeamsList').innerHTML = sortedTeams.map(([team, pts], idx) => `
+                <div class="bg-najd-surface p-2.5 rounded-lg border border-najd-gold/30 flex justify-between items-center text-xs">
+                    <div><span class="font-bold text-najd-gold me-1">#${idx + 1}</span> <span class="font-bold text-najd-sand">${team}</span></div>
+                    <span class="font-mono font-bold text-emerald-700">${pts} ن</span>
+                </div>`).join('');
+        }
+
+        function restartGame() {
+            clearInterval(timerInterval); clearInterval(voteTimerInterval);
+            if (currentRole === 'host') initHostMode();
+            else initPlayerMode();
+        }
+
+        /* =========================================================================
+           9. PLAYER LOGIC (JOIN, VOTE, ANSWER)
+           ========================================================================= */
+        function initPlayerMode() {
+            initAudio();
+            currentRole = 'player';
+            document.getElementById('roleBadge').classList.remove('hidden');
+            document.getElementById('roleText').innerText = 'مشارك (Player)';
+            showSection('playerJoinSection');
+        }
+
+        function handlePlayerPreJoin(e) {
+            e.preventDefault();
+            const pinVal = document.getElementById('inputPin').value.trim();
+            const nameVal = document.getElementById('inputPlayerName').value.trim();
+            if (!pinVal || !nameVal) return;
+
+            myPlayerInfo.id = 'player_' + Math.random().toString(36).substr(2, 9);
+            myPlayerInfo.name = nameVal;
+
+            if (peer) peer.destroy();
+            try {
+                peer = new Peer(null, { debug: 1, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] } });
+                peer.on('open', () => {
+                    hostPeerConn = peer.connect(`diriyah_quiz_${pinVal}`);
+                    hostPeerConn.on('open', () => sendMessage({ type: 'GET_ROOM_TEAMS' }));
+                    hostPeerConn.on('data', (d) => handleIncomingMessage(d));
+                });
+            } catch (err) {}
+
+            showSection('playerTeamSelectSection');
+            renderTeamSelectOptions();
+            playBeep(600, 0.1);
+        }
+
+        function renderTeamSelectOptions() {
+            const container = document.getElementById('playerTeamCardsContainer');
+            if (!container) return;
+            if (availableTeams.length === 0) {
+                container.innerHTML = `<div class="text-center py-5 text-najd-muted text-xs bg-najd-bg rounded-xl border border-dashed border-najd-light">لا توجد فرق بعد — أنشئ فريقك الآن!</div>`;
+                return;
+            }
+            if (!selectedTeamForPlayer || !availableTeams.includes(selectedTeamForPlayer)) selectedTeamForPlayer = availableTeams[0];
+            container.innerHTML = availableTeams.map(t => {
+                const sel = t === selectedTeamForPlayer;
+                return `
+                    <div onclick="selectPlayerTeam('${t.replace(/'/g, "\\'")}')" class="cursor-pointer p-3 rounded-xl border-2 flex items-center justify-between ${sel ? 'border-najd-gold bg-najd-gold/20 text-najd-gold font-bold' : 'border-najd-light bg-najd-bg text-najd-sand'}">
+                        <span class="text-xs font-bold"><i class="fa-solid ${sel ? 'fa-circle-check' : 'fa-circle'} me-2"></i>${t}</span>
+                    </div>`;
+            }).join('');
+        }
+        function selectPlayerTeam(name) { selectedTeamForPlayer = name; renderTeamSelectOptions(); playBeep(600, 0.08); }
+        function toggleCustomTeamField() { document.getElementById('customTeamWrapper').classList.toggle('hidden'); }
+        function confirmNewTeamCreation() {
+            const inp = document.getElementById('inputCustomTeam');
+            const name = inp.value.trim();
+            if (!name) return;
+            if (!availableTeams.includes(name)) { availableTeams.push(name); sendMessage({ type: 'TEAM_CREATED', teamName: name }); }
+            selectedTeamForPlayer = name;
+            renderTeamSelectOptions();
+            inp.value = '';
+            document.getElementById('customTeamWrapper').classList.add('hidden');
+        }
+        function finalizePlayerTeamJoin() {
+            const teamVal = selectedTeamForPlayer || availableTeams[0];
+            if (!teamVal) { showToast('اختر فريقاً أو أنشئ فريقاً جديداً أولاً!', 'error'); return; }
+            myPlayerInfo.team = teamVal;
+            myPlayerInfo.score = 0;
+
+            sendMessage({ type: 'PLAYER_JOIN', pin: document.getElementById('inputPin').value.trim(), player: myPlayerInfo });
+            document.getElementById('playerBadgeName').innerText = myPlayerInfo.name;
+            document.getElementById('playerBadgeTeam').innerText = myPlayerInfo.team;
+            document.getElementById('playerBadgeScore').innerText = '0';
+
+            showSection('playerAnswerSection');
+            document.getElementById('playerQuestionPreview').innerText = `انضممت بنجاح إلى (${teamVal})! بانتظار شاشة التصويت...`;
+        }
+
+        function castPlayerVote(type) {
+            if (myPlayerInfo.hasVotedCurrent) return;
+            myPlayerInfo.hasVotedCurrent = true;
+            myPlayerInfo.myVoteType = type;
+
+            document.querySelectorAll('.player-vote-btn').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.voteType === type) b.classList.add('border-najd-gold', 'bg-najd-gold/20');
+                else b.classList.add('opacity-40');
+            });
+
+            const statusEl = document.getElementById('playerVoteStatus');
+            statusEl.innerText = 'تم تسجيل تصويتك بنجاح! بانتظار اعتماد أعلى تصويت...';
+            statusEl.classList.remove('hidden');
+
+            sendMessage({ type: 'PLAYER_CAST_VOTE', playerId: myPlayerInfo.id, voteType: type });
+            playBeep(640, 0.1);
+        }
+
+        function startPlayerSpeedCountdown(basePoints, decayPerSec) {
+            clearInterval(timerInterval);
+            let pts = basePoints;
+            const badge = document.getElementById('playerTopLeftPointsBadge');
+            const valEl = document.getElementById('playerLivePointsValue');
+            valEl.innerText = pts;
+            badge.className = 'absolute top-3 left-3 z-20 flex flex-col items-center justify-center px-3 py-1.5 rounded-xl border-2 shadow-lg bg-najd-bg/95 border-emerald-400';
+            valEl.className = 'text-lg font-black font-mono text-emerald-700 leading-none';
+
+            timerInterval = setInterval(() => {
+                pts = Math.max(0, pts - decayPerSec);
+                valEl.innerText = pts;
+                if (pts <= 35 && pts > 0) {
+                    badge.classList.remove('border-emerald-400'); badge.classList.add('border-red-500', 'danger-pulse');
+                    valEl.classList.remove('text-emerald-700'); valEl.classList.add('text-red-600');
+                }
+                if (pts <= 0) {
+                    clearInterval(timerInterval);
+                    badge.classList.remove('danger-pulse');
+                    if (!myPlayerInfo.hasAnsweredCurrent) lockPlayerInputsOnTimeout();
+                }
+            }, 1000);
+        }
+
+        function lockPlayerInputsOnTimeout() {
+            myPlayerInfo.hasAnsweredCurrent = true;
+            document.querySelectorAll('.player-opt-btn').forEach(b => { b.disabled = true; b.classList.add('opacity-40'); });
+            const fb = document.getElementById('playerFeedbackBox');
+            fb.className = 'animate-pop-in p-4 rounded-xl text-center font-bold text-sm bg-red-50 text-red-800 border-2 border-red-500';
+            fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-600 me-1"></i> لقد فشلت في حل السؤال! نفدت نقاط بطاقة السرعة (0 نقطة).`;
+            fb.classList.remove('hidden');
+            playWrongSound();
+        }
+
+        function submitPlayerAnswer(optionIndex) {
+            if (myPlayerInfo.hasAnsweredCurrent) return;
+            clearInterval(timerInterval);
+            myPlayerInfo.hasAnsweredCurrent = true;
+            myPlayerInfo.lastChosenOption = parseInt(optionIndex, 10);
+
+            document.querySelectorAll('.player-opt-btn').forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === myPlayerInfo.lastChosenOption) btn.classList.add('border-najd-gold', 'bg-najd-gold/30');
+                else btn.classList.add('opacity-40');
+            });
+
+            const elapsedSec = Math.floor((Date.now() - questionStartTime) / 1000);
+            sendMessage({ type: 'PLAYER_SUBMIT_ANSWER', playerId: myPlayerInfo.id, cardIndex: currentCardIndex, optionIndex: myPlayerInfo.lastChosenOption, elapsedSeconds: elapsedSec });
+
+            const fb = document.getElementById('playerFeedbackBox');
+            fb.className = 'p-3 rounded-xl text-center font-bold text-xs bg-najd-light text-najd-gold border border-najd-gold/40';
+            fb.innerText = 'تم إرسال إجابتك الفردية! بانتظار النتائج...';
+            fb.classList.remove('hidden');
+            playBeep(600, 0.1);
+        }
+
+        function submitPlayerTextAnswer(e) {
+            if (e) e.preventDefault();
+            if (myPlayerInfo.hasAnsweredCurrent) return;
+            const inp = document.getElementById('playerTextAnswerInput');
+            const val = inp ? inp.value.trim() : '';
+            if (!val) { showToast('اكتب إجابتك أولاً!', 'error'); return; }
+
+            myPlayerInfo.hasAnsweredCurrent = true;
+            myPlayerInfo.lastTextAnswer = val;
+            if (inp) inp.disabled = true;
+            const btn = document.getElementById('playerTextSubmitBtn'); if (btn) btn.disabled = true;
+
+            sendMessage({ type: 'PLAYER_SUBMIT_TEXT', playerId: myPlayerInfo.id, cardIndex: currentCardIndex, textAnswer: val });
+
+            const fb = document.getElementById('playerFeedbackBox');
+            fb.className = 'p-3 rounded-xl text-center font-bold text-xs bg-najd-light text-najd-gold border border-najd-gold/40';
+            fb.innerText = `تم إرسال إجابتك (${val})! بانتظار النتائج...`;
+            fb.classList.remove('hidden');
+            playBeep(600, 0.1);
+        }
+
+        /* =========================================================================
+           10. DISPATCHER
+           ========================================================================= */
+        function broadcastCardToPlayers(winningType, voteCount) {
+            const card = currentCard;
+            sendMessage({
+                type: 'NEW_QUESTION',
+                cardIndex: currentCardIndex,
+                winningType: winningType,
+                voteCount: voteCount,
+                card: {
+                    type: card.type, cat: card.cat, q: card.q || '',
+                    beforeBlank: card.beforeBlank || '', afterBlank: card.afterBlank || '',
+                    targetWord: card.targetWord || '', hint: card.hint || '',
+                    options: card.options || [], basePoints: card.basePoints, decayPerSec: card.decayPerSec || 0
+                }
+            });
+        }
+
+        function handleIncomingMessage(data) {
+            if (!data || !data.type) return;
+
+            if (data.type === 'GET_ROOM_TEAMS') sendMessage({ type: 'TEAMS_UPDATE', teams: availableTeams });
+            if (data.type === 'TEAM_CREATED' && data.teamName) {
+                if (!availableTeams.includes(data.teamName)) availableTeams.push(data.teamName);
+                if (currentRole === 'player') renderTeamSelectOptions();
+                else if (currentRole === 'host') updateHostLobbyUI();
+            }
+            if (data.type === 'TEAMS_UPDATE' && Array.isArray(data.teams)) {
+                availableTeams = data.teams;
+                if (currentRole === 'player') renderTeamSelectOptions();
+            }
+
+            // ---- HOST ----
+            if (currentRole === 'host') {
+                if (data.type === 'PLAYER_JOIN') {
+                    connectedPlayersMap[data.player.id] = { id: data.player.id, name: data.player.name, team: data.player.team, score: 0, prevScore: 0 };
+                    if (data.player.team && !availableTeams.includes(data.player.team)) availableTeams.push(data.player.team);
+                    sendMessage({ type: 'TEAMS_UPDATE', teams: availableTeams });
+                    updateHostLobbyUI();
+                    playBeep(700, 0.08);
+                }
+
+                if (data.type === 'PLAYER_CAST_VOTE') {
+                    roundVotesMap[data.playerId] = data.voteType;
+                    updateHostVoteUI();
+                    playBeep(550, 0.06);
+                }
+
+                if (data.type === 'PLAYER_SUBMIT_ANSWER') {
+                    const p = connectedPlayersMap[data.playerId];
+                    if (p && currentCard && currentCard.type === 'speed' && !roundSubmissionsMap[p.id]) {
+                        const opt = parseInt(data.optionIndex, 10);
+                        const isCorr = opt === parseInt(currentCard.correct, 10);
+                        const pts = isCorr ? Math.max(0, currentCard.basePoints - (Math.max(0, Math.floor(data.elapsedSeconds || 0)) * currentCard.decayPerSec)) : 0;
+                        const finalCorr = isCorr && pts > 0;
+                        roundSubmissionsMap[p.id] = { correct: finalCorr, points: pts, optionIndex: opt };
+                        p.score = (p.score || 0) + pts;
+                        document.getElementById('answersSubmittedCount').innerText = Object.keys(roundSubmissionsMap).length;
+                        sendMessage({ type: 'PLAYER_RESULT_SYNC', playerId: p.id, isCorrect: finalCorr, gainedPoints: pts, newScore: p.score });
+                    }
+                }
+
+                if (data.type === 'PLAYER_SUBMIT_TEXT') {
+                    const p = connectedPlayersMap[data.playerId];
+                    if (p && currentCard && (currentCard.type === 'missing' || currentCard.type === 'reverse') && !roundSubmissionsMap[p.id]) {
+                        const isCorr = checkCardTextAnswer(currentCard, data.textAnswer);
+                        const pts = isCorr ? currentCard.basePoints : 0;
+                        roundSubmissionsMap[p.id] = { correct: isCorr, points: pts, textAnswer: data.textAnswer };
+                        p.score = (p.score || 0) + pts;
+                        document.getElementById('answersSubmittedCount').innerText = Object.keys(roundSubmissionsMap).length;
+                        sendMessage({ type: 'PLAYER_RESULT_SYNC', playerId: p.id, isCorrect: isCorr, gainedPoints: pts, newScore: p.score });
+                    }
+                }
+            }
+
+            // ---- PLAYER ----
+            if (currentRole === 'player') {
+                if (data.type === 'START_VOTING') {
+                    clearInterval(timerInterval);
+                    myPlayerInfo.hasVotedCurrent = false;
+                    myPlayerInfo.myVoteType = null;
+                    showSection('playerVoteSection');
+                    document.getElementById('playerVoteStatus').classList.add('hidden');
+
+                    const rem = data.remaining || { speed: 1, missing: 1, reverse: 1 };
+                    const opts = [
+                        { type: 'speed', title: 'بطاقة السرعة', pts: '125 نقطة (-5/ث)', icon: 'fa-bolt', color: 'border-emerald-500 text-emerald-700', rem: rem.speed },
+                        { type: 'missing', title: 'بطاقة إكمال الناقص', pts: '250 نقطة', icon: 'fa-puzzle-piece', color: 'border-amber-500 text-amber-700', rem: rem.missing },
+                        { type: 'reverse', title: 'بطاقة الكلمة المعكوسة', pts: '500 نقطة', icon: 'fa-shuffle', color: 'border-purple-500 text-purple-700', rem: rem.reverse }
+                    ];
+                    document.getElementById('playerVoteOptions').innerHTML = opts.map(o => `
+                        <button onclick="castPlayerVote('${o.type}')" data-vote-type="${o.type}" ${o.rem <= 0 ? 'disabled' : ''}
+                                class="player-vote-btn vote-card-btn w-full p-4 rounded-xl flex items-center justify-between ${o.color}">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid ${o.icon} text-xl"></i>
+                                <div>
+                                    <div class="font-bold text-sm text-najd-sand">${o.title}</div>
+                                    <div class="text-[11px] opacity-80">${o.rem > 0 ? `متبقي ${o.rem} بطاقات` : 'نفدت البطاقات'}</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono font-black bg-najd-bg px-2.5 py-1 rounded-lg">${o.pts}</span>
+                        </button>`).join('');
+                }
+
+                if (data.type === 'NEW_QUESTION' && data.card) {
+                    currentCardIndex = data.cardIndex;
+                    const card = data.card;
+                    const meta = getCardVisualMeta(card.type);
+
+                    myPlayerInfo.hasAnsweredCurrent = false;
+                    myPlayerInfo.lastChosenOption = null;
+                    myPlayerInfo.lastTextAnswer = '';
+                    questionStartTime = Date.now();
+                    showSection('playerAnswerSection');
+
+                    document.getElementById('playerPlayingCard').className = `deck-card ${meta.cardClass} animate-card-draw rounded-2xl p-5 pt-14 relative overflow-hidden`;
+                    const pTypeBadge = document.getElementById('playerCardTypeBadge');
+                    pTypeBadge.className = `absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${meta.badgeClass}`;
+                    pTypeBadge.innerHTML = `<i class="fa-solid ${meta.icon}"></i><span>${meta.title}</span>`;
+
+                    const pPtsBadge = document.getElementById('playerTopLeftPointsBadge');
+                    const pPtsVal = document.getElementById('playerLivePointsValue');
+                    pPtsBadge.classList.remove('hidden');
+
+                    const container = document.getElementById('playerOptionsContainer');
+                    const preview = document.getElementById('playerQuestionPreview');
+                    document.getElementById('playerFeedbackBox').classList.add('hidden');
+
+                    if (card.type === 'speed') {
+                        preview.innerText = card.q;
+                        startPlayerSpeedCountdown(card.basePoints, card.decayPerSec);
+                        const colors = ['border-blue-500/60', 'border-amber-500/60', 'border-emerald-500/60', 'border-purple-500/60'];
+                        const icons = ['أ', 'ب', 'ج', 'د'];
+                        container.innerHTML = card.options.map((opt, idx) => `
+                            <button onclick="submitPlayerAnswer(${idx})" class="player-opt-btn btn-option ${colors[idx]} p-3.5 rounded-xl w-full flex items-center gap-3 text-right text-najd-sand font-bold text-sm">
+                                <span class="w-7 h-7 rounded-lg bg-najd-gold/20 text-najd-gold flex items-center justify-center text-xs border border-najd-gold/40">${icons[idx]}</span>
+                                <span class="flex-1">${opt}</span>
+                            </button>`).join('');
+                    } else if (card.type === 'missing') {
+                        clearInterval(timerInterval);
+                        pPtsBadge.className = 'absolute top-3 left-3 z-20 flex flex-col items-center justify-center px-3 py-1.5 rounded-xl border-2 shadow-lg bg-najd-bg/95 border-amber-400';
+                        pPtsVal.className = 'text-lg font-black font-mono text-amber-600 leading-none';
+                        pPtsVal.innerText = card.basePoints;
+                        preview.innerHTML = `<span>${card.beforeBlank}</span> <span class="mx-1 px-2 py-0.5 rounded bg-amber-500/20 border border-dashed border-amber-400 text-amber-700">_____</span> <span>${card.afterBlank}</span>`;
+                        container.innerHTML = `
+                            <form onsubmit="submitPlayerTextAnswer(event)" class="space-y-3">
+                                <p class="text-[11px] text-amber-700 text-center"><i class="fa-solid fa-lightbulb me-1"></i>${card.hint}</p>
+                                <input type="text" id="playerTextAnswerInput" required placeholder="اكتب الكلمة أو الاسم الناقص..." class="w-full bg-najd-bg border-2 border-amber-400/70 text-najd-sand rounded-xl py-3 px-4 text-sm text-center font-bold outline-none">
+                                <button type="submit" id="playerTextSubmitBtn" class="btn-gold w-full py-3 rounded-xl text-sm">إرسال الإجابة (250 نقطة)</button>
+                            </form>`;
+                    } else {
+                        clearInterval(timerInterval);
+                        pPtsBadge.className = 'absolute top-3 left-3 z-20 flex flex-col items-center justify-center px-3 py-1.5 rounded-xl border-2 shadow-lg bg-najd-bg/95 border-purple-400';
+                        pPtsVal.className = 'text-lg font-black font-mono text-purple-700 leading-none';
+                        pPtsVal.innerText = card.basePoints;
+                        const tiles = getReversedLettersArray(card.targetWord);
+                        preview.innerHTML = `<div class="mb-2">${card.q}</div><div class="flex flex-wrap justify-center gap-1.5" dir="rtl">${tiles.map(ch => `<span class="w-8 h-9 rounded-lg bg-purple-50 border border-purple-400 flex items-center justify-center text-base font-black text-najd-gold">${ch === ' ' ? '␣' : ch}</span>`).join('')}</div>`;
+                        container.innerHTML = `
+                            <form onsubmit="submitPlayerTextAnswer(event)" class="space-y-3">
+                                <p class="text-[11px] text-purple-700 text-center"><i class="fa-solid fa-compass me-1"></i>${card.hint}</p>
+                                <input type="text" id="playerTextAnswerInput" required placeholder="اكتب الاسم الصحيح بعد فك عكسه..." class="w-full bg-najd-bg border-2 border-purple-400/70 text-najd-sand rounded-xl py-3 px-4 text-sm text-center font-bold outline-none">
+                                <button type="submit" id="playerTextSubmitBtn" class="btn-gold w-full py-3 rounded-xl text-sm">إرسال الإجابة (500 نقطة)</button>
+                            </form>`;
+                    }
+                }
+
+                if (data.type === 'SPEED_POINTS_EXPIRED' && data.cardIndex === currentCardIndex) {
+                    clearInterval(timerInterval);
+                    if (!myPlayerInfo.hasAnsweredCurrent) lockPlayerInputsOnTimeout();
+                }
+
+                if (data.type === 'PLAYER_RESULT_SYNC' && data.playerId === myPlayerInfo.id) {
+                    const oldScore = myPlayerInfo.score || 0;
+                    myPlayerInfo.score = data.newScore;
+                    animateNumericCounter(document.getElementById('playerBadgeScore'), oldScore, data.newScore, 800);
+                    if (data.gainedPoints > 0) {
+                        const wrapper = document.getElementById('playerScoreWrapper');
+                        const badge = document.createElement('span');
+                        badge.className = 'floating-gain-badge text-xs font-extrabold text-najd-gold font-mono';
+                        badge.innerText = `+${data.gainedPoints}`;
+                        wrapper.appendChild(badge);
+                        setTimeout(() => badge.remove(), 1400);
+                    }
+                }
+
+                if (data.type === 'QUESTION_ENDED') {
+                    clearInterval(timerInterval);
+                    const fb = document.getElementById('playerFeedbackBox');
+                    fb.classList.remove('hidden');
+                    let isCorr = false;
+                    if (data.cardType === 'speed') isCorr = myPlayerInfo.lastChosenOption === parseInt(data.correctOption, 10);
+                    else {
+                        const card = QUIZ_CARDS[currentCardIndex];
+                        isCorr = card ? checkCardTextAnswer(card, myPlayerInfo.lastTextAnswer) : false;
+                    }
+                    if (isCorr) {
+                        fb.className = 'p-3 rounded-xl text-center font-bold text-xs bg-emerald-50 text-emerald-800 border border-emerald-500';
+                        fb.innerText = 'إجابة صحيحة! أحسنت يا بطل الدرعية';
+                        playCorrectSound();
+                    } else {
+                        fb.className = 'p-3 rounded-xl text-center font-bold text-xs bg-red-50 text-red-800 border border-red-500';
+                        fb.innerText = `فشلت في حل السؤال! الإجابة الصحيحة: ${data.correctText}`;
+                        playWrongSound();
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
